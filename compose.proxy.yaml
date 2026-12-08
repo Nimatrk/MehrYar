@@ -1,0 +1,19 @@
+# Optional VPS HTTPS ingress. Public DNS must point at this host; ports 80/443 free.
+services:
+  proxy:
+    image: ${CADDY_IMAGE:-caddy:2}
+    restart: unless-stopped
+    environment:
+      MEHRYAR_DOMAIN: ${MEHRYAR_DOMAIN:?Set public DNS hostname}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deployment/portable/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [ingress]
+    depends_on: [app]
+volumes:
+  caddy-data:
+  caddy-config:

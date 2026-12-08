@@ -1,0 +1,7 @@
+STATIC VALIDATION — passed
+Deterministic regeneration: PASS
+76 new table definitions, 153 new FK definitions, 93 new check constraints match generated EF source and review DDL: PASS
+External table mappings: 14 key-only excluded tables plus audit reference: PASS (static source check)
+Generated DDL index/constraint naming uniqueness and length: PASS
+UI menu and page definitions: 14 retained, 25 removed: PASS (static)
+Not executed: dotnet build, EF migration generation, PostgreSQL DDL/verification SQL, browser runtime, application integration tests.

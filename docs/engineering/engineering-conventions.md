@@ -1,0 +1,28 @@
+# Engineering conventions — approved direction and proposed implementation details
+
+**Status:** Derived from charter, DEC/STR and PROP-001. Root Git/editor/SDK/build/package config created and verified in M0.5.3–4. Effective build behavior and unresolved domain conventions remain subject to relevant task review.
+
+## Reproducible build and dependency policy
+
+Use Modern Stable First: stable, supported, compatible, pinned, reviewed upgrades. `global.json` selects .NET SDK; target net11.0; central `Directory.Packages.props` for exact NuGet versions, `Directory.Build.props` for common settings, `packages.lock.json` for locked restore where applicable. Local `.config/dotnet-tools.json` pins CLI tools. Go `go.mod`/`go.sum` and toolchain declaration (control auto downloads in CI); Cargo workspace, rust-toolchain.toml and Cargo.lock for executables; Node `.node-version`, package.json and package-lock.json, explicitly selected npm (document or enforce via build tooling); Docker explicit tags/digests, no mutable production `latest`. Lockfiles do not replace toolchain selection or supply-chain checks. Verify clean restore/build and package compatibility at upgrade, audit vulnerabilities, review release notes, keep rollback plan.
+
+## Git and collaboration
+
+Branch `main` verified. Work in small reviewable commits; proposed commit prefixes `chore`, `feat`, `fix`, `test`, `docs`, `refactor`; link task/decision where useful. No push until authorized remote and access policy. Consider short-lived feature branches when collaboration starts. Verify status and diff before commit; never commit secrets, raw credentials, personal email/ID/financial data, certificate private keys, local env files or confidential source documents without permission. Do not remove existing experimental Docker resources. Git attributes use LF for text, CRLF for .bat/.cmd, and no conversion for declared binary types; EditorConfig uses UTF-8 by default and UTF-8 BOM for PowerShell scripts to support Windows PowerShell 5.1. Git attribute examples passed; editor formatting enforcement remains to be tested. Ignore generated output (bin/obj/.vs/node_modules/dist/target/cache) and local secrets; commit migrations, lockfiles (including go.work.sum if a shared workspace is adopted), schema contracts and docs. Root SDK selects 11.0.100 with latestPatch/no prerelease. Common MSBuild props enable nullable, implicit usings, deterministic output, analyzers, style checks and lockfiles; central package versions enabled, overrides disabled. XML syntax verified, inheritance and package behavior pending actual projects. Git tracks files not empty directories.
+
+## Domain and persistence conventions
+
+- Fixed organization hierarchy typed and validated; scope-aware relational integrity. One initial DB, separate module schemas and DbContexts/migration histories. Explicit ownership and transaction boundaries; cross-module writes through contract, not arbitrary SQL.
+- Internal ID vs business code; exact ID type and scope uniqueness deferred. Use text for meaningful leading zeros. Validate normalized Persian/Arabic letters/digits, preserve display values when required. Never infer business code uniqueness without source/owner.
+- Monetary arithmetic exact; proposed canonical Rial, localized Toman display only with explicit conversion, rounding and unit. Do not use float/double for authoritative money. Preserve immutable original receipt center, authorized adjustments and separate allocation. Concurrency/idempotency at DB level.
+- UTC instants for timestamps; local civil date/time for schedule and cutoff rules; Solar Hijri presentation with tested conversions; clarify timezone, holiday and cross-year behavior. Don't convert local dates to instants without explicit zone.
+- Audit trusted actor, operation, time, reason, correlation and safe change summary; retain according to policy; avoid cascades destroying history. Archive/soft delete only where justified by domain, not universal base class.
+- Review migration SQL and data implications; explicit migration jobs/tools, no unrestricted production startup migration. Backups and recovery before destructive changes. Keep local DB dedicated to MehrYar.
+
+## Security and operations
+
+Server-side action/scope/record/field enforcement; identity and profile distinct, trusted authentication, least privilege and revocation. No static national-ID passwords; use short-lived purpose-bound activation/OTP. Secrets stored appropriately (hash passwords; encrypt recoverable provider keys, with key management); masking ≠ encryption. No logs of raw tokens/PII. HTTPS, safe error responses, bounded inputs, file validation, CORS/CSRF appropriate to auth choice, output/attachment/export reauthorization, idempotent callbacks, rate limits and audit. Use synthetic data for development. Health/readiness endpoints reveal no secrets; structured logging and correlation. Scope unknown or provider unavailable fails explicitly. Do not introduce cloud AI fallback. Nonproduction and production configs separated; Jahad dev server not production.
+
+## API and localization
+
+REST resources lowercase kebab-case; contracts explicit/versioned; validation and structured errors at HTTP boundary, domain invariants in domain. OpenAPI authoritative from backend. SignalR subscriptions and messages authorized on server. gRPC deadlines, deterministic algorithm results, no external service authoritative state. Persian-first RTL, localized display and accessible keyboard/error/loading states; canonical normalized data not display-only validation. Do not copy simulated HTML logic into product. Naming details in structure document.

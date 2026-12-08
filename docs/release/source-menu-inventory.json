@@ -1,0 +1,2851 @@
+{
+  "groups": [
+    {
+      "id": "g1",
+      "title": "ساختار سازمانی و فضاها",
+      "items": [
+        {
+          "id": "units",
+          "title": "واحدها"
+        },
+        {
+          "id": "centers",
+          "title": "مراکز"
+        },
+        {
+          "id": "buildings",
+          "title": "ساختمان‌ها"
+        },
+        {
+          "id": "classrooms",
+          "title": "کلاس‌ها و تجهیزات"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "title": "تنظیمات مالی پایه",
+      "items": [
+        {
+          "id": "bank_accounts",
+          "title": "حساب‌های بانکی مراکز"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "title": "تعاریف آموزشی",
+      "items": [
+        {
+          "id": "edu_groups",
+          "title": "گروه‌های آموزشی"
+        },
+        {
+          "id": "terms",
+          "title": "ترم‌ها"
+        },
+        {
+          "id": "education_defs",
+          "title": "تحصیلات (مقطع، رشته، گرایش)"
+        },
+        {
+          "id": "grading_patterns",
+          "title": "الگوهای نمره‌دهی"
+        },
+        {
+          "id": "edu_calendar",
+          "title": "تقویم آموزشی"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "title": "واژه‌نامه‌های مشترک",
+      "items": [
+        {
+          "id": "job_defs",
+          "title": "تعاریف شغلی (شغل، وضعیت شغلی، دستگاه، محل اشتغال)"
+        },
+        {
+          "id": "acquaintance_defs",
+          "title": "نحوه آشنایی و آشنایی با کامپیوتر"
+        },
+        {
+          "id": "employment_insurance",
+          "title": "تعاریف استخدام و بیمه"
+        },
+        {
+          "id": "certificate_types",
+          "title": "انواع گواهینامه"
+        },
+        {
+          "id": "objection_defs",
+          "title": "انواع و نتایج اعتراض"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "title": "اشخاص و پرونده‌ها",
+      "items": [
+        {
+          "id": "instructors",
+          "title": "مدرسان"
+        },
+        {
+          "id": "applicant_approval",
+          "title": "تأیید متقاضیان تدریس"
+        },
+        {
+          "id": "placement_examiners",
+          "title": "تعیین‌کنندگان سطح مراکز"
+        },
+        {
+          "id": "instructor_availability",
+          "title": "زمان‌های آزاد مدرس"
+        },
+        {
+          "id": "system_users",
+          "title": "کاربران سامانه"
+        },
+        {
+          "id": "learners",
+          "title": "فراگیران"
+        },
+        {
+          "id": "account_control",
+          "title": "کنترل حساب و دسترسی"
+        },
+        {
+          "id": "access_levels",
+          "title": "سطوح دسترسی و تخصیص"
+        },
+        {
+          "id": "learner_restrictions",
+          "title": "فهرست محدودیت فراگیران"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "title": "ارزیابی و نظرسنجی",
+      "items": [
+        {
+          "id": "eval_forms",
+          "title": "فرم‌های ارزیابی"
+        },
+        {
+          "id": "instructor_eval_assign",
+          "title": "تخصیص ارزیابی مدرس"
+        },
+        {
+          "id": "course_survey",
+          "title": "نظرسنجی درس از فراگیران"
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "title": "تخفیف‌ها",
+      "items": [
+        {
+          "id": "discount_types",
+          "title": "تعریف انواع تخفیف"
+        },
+        {
+          "id": "discount_assign",
+          "title": "تخصیص تخفیف"
+        }
+      ]
+    },
+    {
+      "id": "g8",
+      "title": "برنامه‌ریزی و جذب",
+      "items": [
+        {
+          "id": "course_reg_link",
+          "title": "لینک ثبت‌نام درس"
+        },
+        {
+          "id": "term_schedule_link",
+          "title": "لینک برنامه اعلام‌شده ترم"
+        },
+        {
+          "id": "center_vision",
+          "title": "چشم‌انداز مراکز"
+        }
+      ]
+    },
+    {
+      "id": "g9",
+      "title": "کتاب و موجودی",
+      "items": [
+        {
+          "id": "books_list",
+          "title": "فهرست کتاب‌ها"
+        },
+        {
+          "id": "book_allocation",
+          "title": "تخصیص کتاب به مرکز"
+        },
+        {
+          "id": "book_sales",
+          "title": "فروش کتاب"
+        },
+        {
+          "id": "sales_management",
+          "title": "مدیریت فروش"
+        },
+        {
+          "id": "sales_report",
+          "title": "گزارش فروش"
+        },
+        {
+          "id": "inventory_report",
+          "title": "گزارش موجودی"
+        },
+        {
+          "id": "book_requests",
+          "title": "درخواست کتاب"
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "units": {
+      "addLabel": "افزودن واحد جدید",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "نام واحد",
+        "رئیس واحد",
+        "تلفن",
+        "شناسه اقتصادی",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "name",
+          "label": "نام واحد",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "headName",
+          "label": "نام رئیس واحد",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "economicId",
+          "label": "شناسه اقتصادی",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "label": "تلفن",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "fax",
+          "label": "فکس",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "postalCode",
+          "label": "کدپستی (۱۰ رقم)",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "email",
+          "label": "ایمیل",
+          "type": "email",
+          "required": false
+        },
+        {
+          "name": "website",
+          "label": "وب‌سایت",
+          "type": "url",
+          "required": false
+        },
+        {
+          "name": "socialLinks",
+          "label": "شبکه‌های اجتماعی",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "address",
+          "label": "نشانی",
+          "type": "textarea",
+          "required": false,
+          "full": true
+        }
+      ],
+      "summary": "مدیریت بالاترین سطح ساختار سازمانی؛ مبنای فیلتر مراکز و دامنه دسترسی.",
+      "requiredFields": "نام واحد، تلفن، فکس، نشانی، کدپستی، ایمیل، شبکه‌های اجتماعی، لوگو، شناسه اقتصادی، نام رئیس واحد، سایت اصلی.",
+      "rules": [
+        "مشاهده همه واحدها فقط برای نقش‌های مجاز (مانند سوپرادمین).",
+        "شناسه اقتصادی و نشانی وب با قالب استاندارد بررسی شوند.",
+        "شماره‌ها و کدپستی به‌صورت رشته ذخیره شوند تا صفر ابتدایی حذف نشود."
+      ],
+      "sensitive": false,
+      "mode": "real",
+      "route": "organizational-units"
+    },
+    "centers": {
+      "addLabel": "افزودن مرکز جدید",
+      "filters": [
+        "unit",
+        "status"
+      ],
+      "columns": [
+        "نام مرکز",
+        "واحد والد",
+        "مدیر فعلی",
+        "تلفن مدیر",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "unitId",
+          "label": "واحد والد",
+          "type": "parent",
+          "required": true
+        },
+        {
+          "name": "name",
+          "label": "نام مرکز",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "managerName",
+          "label": "مدیر فعلی",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "managerPhone",
+          "label": "تلفن مدیر",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "label": "تلفن‌های مرکز",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "fax",
+          "label": "فکس",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "email",
+          "label": "ایمیل",
+          "type": "email",
+          "required": false
+        },
+        {
+          "name": "socialLinks",
+          "label": "شبکه‌های اجتماعی",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "address",
+          "label": "نشانی",
+          "type": "textarea",
+          "required": false,
+          "full": true
+        }
+      ],
+      "summary": "مرکز مرجع اصلی انتخاب ترم، حساب بانکی، ساختمان، انبار کتاب و گزارش‌هاست.",
+      "requiredFields": "واحد والد، نام مرکز، تلفن(ها)، فکس، نشانی، ایمیل، شبکه‌های اجتماعی، مدیر فعلی و تلفن مدیر.",
+      "rules": [
+        "مرکز جدید ابتدا ذخیره شود تا حساب بانکی و ساختمان‌ها به شناسه معتبر متصل شوند.",
+        "امکان اشتراک‌گذاری با ایمیل/شبکه اجتماعی با پیش‌نمایش و حذف اطلاعات حساس.",
+        "تغییر واحد در فیلتر، انتخاب مرکز ناسازگار را ریست می‌کند."
+      ],
+      "sensitive": false,
+      "mode": "real",
+      "route": "centers"
+    },
+    "buildings": {
+      "addLabel": "افزودن ساختمان جدید",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "نام ساختمان",
+        "مرکز",
+        "نوع مالکیت",
+        "پلاک / کدپستی",
+        "وضعیت"
+      ],
+      "formType": "custom_building",
+      "summary": "ثبت ساختمان‌های هر مرکز همراه با موقعیت نقشه و نوع مالکیت.",
+      "requiredFields": "مرکز، نام ساختمان، موقعیت روی نقشه، تلفن، فکس، کدپستی، پلاک، نشانی، نوع مالکیت (ملکی / استیجاری / در اختیار).",
+      "rules": [
+        "انتخاب مرکز پیش از ثبت یا فیلتر ساختمان الزامی است.",
+        "در صورت انتخاب مالکیت «در اختیار»، فیلد شرطی توضیح شرایط در اختیار بودن نمایش داده می‌شود.",
+        "در قطع سرویس نقشه، خطای روشن نمایش داده شود."
+      ],
+      "sensitive": false,
+      "fields": [
+        {
+          "name": "centerId",
+          "label": "مرکز والد",
+          "type": "parent",
+          "required": true
+        },
+        {
+          "name": "name",
+          "label": "نام ساختمان",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "ownership",
+          "label": "نوع مالکیت",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Owned",
+            "Leased",
+            "Provided"
+          ]
+        },
+        {
+          "name": "ownershipNotes",
+          "label": "شرایط در اختیار بودن",
+          "type": "textarea",
+          "required": true,
+          "when": {
+            "field": "ownership",
+            "values": [
+              "Provided"
+            ]
+          }
+        },
+        {
+          "name": "phone",
+          "label": "تلفن",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "fax",
+          "label": "فکس",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "postalCode",
+          "label": "کدپستی",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "streetNumber",
+          "label": "پلاک",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "mapCoordinates",
+          "label": "مختصات نقشه (ورود دستی)",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "address",
+          "label": "نشانی",
+          "type": "textarea",
+          "required": false,
+          "full": true
+        }
+      ],
+      "mode": "real",
+      "route": "buildings"
+    },
+    "classrooms": {
+      "addLabel": "افزودن کلاس جدید",
+      "filters": [
+        "unit",
+        "center",
+        "building",
+        "status"
+      ],
+      "columns": [
+        "نام کلاس",
+        "ساختمان",
+        "نوع کلاس",
+        "ظرفیت / طبقه",
+        "تجهیزات شاخص",
+        "وضعیت"
+      ],
+      "formType": "custom_classroom",
+      "summary": "مدیریت مشخصات فیزیکی و تجهیزات دارایی کلاس‌ها با فیلدهای شرطی و کنترل امنیتی ویرایش/حذف.",
+      "requiredFields": "مرکز، ساختمان، نام، طبقه (پایین/همکف/بالا+شماره)، ظرفیت، نوع کلاس، بازه ساعتی، تخته، پروژکتور، تلویزیون، رایانه، صندلی، سرمایش/گرمایش، همایش.",
+      "rules": [
+        "فیلدهای جزئیات هر تجهیز فقط هنگام فعال بودن گزینه مربوط نمایش داده شوند.",
+        "ویرایش یا حذف کلاس نیازمند کد تأیید کوتاه‌عمر (OTP) و ثبت ردپای تغییر برای سوپرادمین است.",
+        "تمامی ظرفیت‌ها و تعدادها باید عدد صحیح نامنفی باشند."
+      ],
+      "sensitive": false,
+      "fields": [
+        {
+          "name": "buildingId",
+          "label": "ساختمان والد",
+          "type": "parent",
+          "required": true
+        },
+        {
+          "name": "name",
+          "label": "نام کلاس",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "classroomType",
+          "label": "نوع کلاس",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Theory",
+            "Practical",
+            "Mixed",
+            "ComputerLab",
+            "Workshop",
+            "Laboratory"
+          ]
+        },
+        {
+          "name": "floor",
+          "label": "طبقه (صفر=همکف، منفی=زیرزمین)",
+          "type": "number",
+          "required": true,
+          "min": -30,
+          "max": 100
+        },
+        {
+          "name": "capacity",
+          "label": "ظرفیت استاندارد",
+          "type": "number",
+          "required": true,
+          "min": 1,
+          "max": 10000
+        },
+        {
+          "name": "extraSeats",
+          "label": "ظرفیت صندلی اضافه",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "boardType",
+          "label": "نوع تخته",
+          "type": "select",
+          "required": false,
+          "options": [
+            "وایت‌برد ساده",
+            "وایت‌برد شیشه‌ای",
+            "مانیتور لمسی",
+            "تخته‌سیاه"
+          ]
+        },
+        {
+          "name": "boardSize",
+          "label": "ابعاد تخته",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "projector",
+          "label": "ویدئوپروژکتور / مشخصات",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "cooling",
+          "label": "سرمایش",
+          "type": "select",
+          "required": false,
+          "options": [
+            "کولر گازی",
+            "کولر آبی",
+            "فن‌کویل",
+            "پنکه",
+            "ندارد"
+          ]
+        },
+        {
+          "name": "heating",
+          "label": "گرمایش",
+          "type": "select",
+          "required": false,
+          "options": [
+            "شوفاژ",
+            "کولر گازی",
+            "فن‌کویل",
+            "بخاری",
+            "ندارد"
+          ]
+        },
+        {
+          "name": "tvCount",
+          "label": "تعداد تلویزیون",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "tvInches",
+          "label": "ابعاد تلویزیون (اینچ)",
+          "type": "number",
+          "required": false,
+          "min": 0,
+          "positive": "tvCount"
+        },
+        {
+          "name": "computerCount",
+          "label": "تعداد رایانه",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "computerSpecs",
+          "label": "مشخصات رایانه",
+          "type": "text",
+          "required": false,
+          "positive": "computerCount"
+        },
+        {
+          "name": "conferenceCapacity",
+          "label": "ظرفیت همایش",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "availabilityNotes",
+          "label": "بازه زمانی استفاده",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "name": "equipmentNotes",
+          "label": "سایر تجهیزات",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "mode": "real",
+      "route": "classrooms"
+    },
+    "bank_accounts": {
+      "addLabel": "افزودن حساب بانکی",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "مرکز",
+        "بانک / نوع حساب",
+        "شماره شبا (ماسک)",
+        "کاربرد",
+        "پذیرنده / ترمینال",
+        "وضعیت"
+      ],
+      "formType": "custom_bank",
+      "summary": "تعریف حساب‌های بانکی، دستگاه‌های POS و درگاه‌های اینترنتی (IPG) مراکز با رعایت امنیت کلیدها.",
+      "requiredFields": "مرکز، شبا، شماره حساب، کارت، تشخیص نام بانک از سرویس سرور، نوع حساب، شعبه، کاربرد (POS / درگاه / هر دو) و جزئیات شرطی.",
+      "rules": [
+        "شماره شبا و کارت در جدول و چاپ به‌صورت پیش‌فرض ماسک می‌شوند.",
+        "کلید/توکن درگاه هرگز به‌صورت کامل در UI یا لاگ نمایش داده نمی‌شود؛ فقط امکان چرخش/جایگزینی کلید وجود دارد.",
+        "تشخیص نام بانک صرفاً از سرویس معتبر سرور انجام شود."
+      ],
+      "sensitive": true,
+      "fields": [
+        {
+          "name": "bkCenter",
+          "label": "مرکز",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "bkType",
+          "label": "نوع حساب",
+          "type": "select",
+          "required": true,
+          "options": [
+            "جاری",
+            "سپرده"
+          ]
+        },
+        {
+          "name": "bkSheba",
+          "label": "شماره شبا (IR...)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "bkAcc",
+          "label": "شماره حساب",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "bkCard",
+          "label": "شماره کارت (اختیاری)",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "bkBranch",
+          "label": "کد و نام شعبه",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "posPsp",
+          "label": "شرکت ارائه‌دهنده (PSP)",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "usage",
+            "values": [
+              "POS",
+              "POS و IPG"
+            ]
+          }
+        },
+        {
+          "name": "posTerm",
+          "label": "شماره ترمینال",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "usage",
+            "values": [
+              "POS",
+              "POS و IPG"
+            ]
+          }
+        },
+        {
+          "name": "posSerial",
+          "label": "سریال دستگاه",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "usage",
+            "values": [
+              "POS",
+              "POS و IPG"
+            ]
+          }
+        },
+        {
+          "name": "posConn",
+          "label": "نوع ارتباط",
+          "type": "select",
+          "required": false,
+          "options": [
+            "ثابت",
+            "سیار"
+          ],
+          "when": {
+            "field": "usage",
+            "values": [
+              "POS",
+              "POS و IPG"
+            ]
+          }
+        },
+        {
+          "name": "ipgProvider",
+          "label": "ارائه‌دهنده درگاه",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "usage",
+            "values": [
+              "IPG",
+              "POS و IPG"
+            ]
+          }
+        },
+        {
+          "name": "ipgTerm",
+          "label": "شماره ترمینال درگاه",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "usage",
+            "values": [
+              "IPG",
+              "POS و IPG"
+            ]
+          }
+        },
+        {
+          "name": "usage",
+          "label": "کاربرد حساب",
+          "type": "select",
+          "required": true,
+          "options": [
+            "POS",
+            "IPG",
+            "POS و IPG"
+          ]
+        }
+      ],
+      "mode": "simulation"
+    },
+    "edu_groups": {
+      "addLabel": "افزودن گروه آموزشی",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "کد گروه (دستی)",
+        "نام گروه آموزشی",
+        "وضعیت همگام‌سازی LMS",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "code",
+          "label": "کد گروه آموزشی (دستی و یکتا)",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "label": "نام گروه آموزشی",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "syncLms",
+          "label": "ارسال خودکار به سامانه آموزش مجازی (LMS)",
+          "type": "checkbox",
+          "full": true
+        }
+      ],
+      "summary": "تعریف گروه‌های آموزشی با کد یکتا و وضعیت همگام‌سازی شفاف با LMS.",
+      "requiredFields": "نام، کد گروه (دستی و مهم)، شناسه ردیف، وضعیت همگام‌سازی LMS (در انتظار / موفق / ناموفق).",
+      "rules": [
+        "کد گروه باید یکتا باشد تا از تعارض با LMS جلوگیری شود.",
+        "در صورت خطای همگام‌سازی LMS، پیام خطای دقیق به کاربر نمایش داده شود."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "terms": {
+      "addLabel": "افزودن ترم جدید",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "کد ۵ رقمی (سیستمی)",
+        "مرکز",
+        "سال / فصل",
+        "عنوان ترم",
+        "نمایش در پنل فراگیر",
+        "وضعیت"
+      ],
+      "formType": "custom_term",
+      "summary": "مدیریت ترم‌های آموزشی هر مرکز با کد ۵ رقمی خودکار و قابلیت قفل‌کردن ترم.",
+      "requiredFields": "مرکز، سال، فصل، نام/نوع ترم، نمایش در پنل فراگیر، مخفی از سایر بخش‌ها، کد یکتای ۵ رقمی سیستمی، وضعیت قفل.",
+      "rules": [
+        "کد ۵ رقمی هنگام ذخیره توسط سرور تولید می‌شود و کاربر آن را وارد نمی‌کند.",
+        "پس از قفل شدن ترم، ویرایش یا بازگشایی فقط با مجوز سوپرادمین مجاز است."
+      ],
+      "sensitive": false,
+      "fields": [
+        {
+          "name": "tCenter",
+          "label": "مرکز",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "tYear",
+          "label": "سال (پیش‌فرض سال جاری)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "tSeason",
+          "label": "فصل",
+          "type": "select",
+          "required": true,
+          "options": [
+            "بهار",
+            "تابستان",
+            "پاییز",
+            "زمستان"
+          ]
+        },
+        {
+          "name": "tName",
+          "label": "نام / نوع ترم",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "tLock",
+          "label": "وضعیت قفل ترم",
+          "type": "select",
+          "required": false,
+          "options": [
+            "باز",
+            "قفل‌شده (ویرایش فقط با سوپرادمین)"
+          ]
+        },
+        {
+          "name": "visible",
+          "label": "نمایش در پنل فراگیر",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "label": "مخفی از سایر بخش‌ها",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "mode": "draft"
+    },
+    "education_defs": {
+      "addLabel": "افزودن مورد تحصیلی",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "عنوان",
+        "توضیح کاربرد",
+        "وضعیت"
+      ],
+      "subTabs": [
+        "مقطع تحصیلی",
+        "رشته تحصیلی",
+        "گرایش"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "name",
+          "label": "عنوان مورد (در تب فعال)",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "desc",
+          "label": "توضیح کوتاه",
+          "type": "text"
+        }
+      ],
+      "summary": "سه فهرست مستقل مقطع، رشته و گرایش تحصیلی برای استفاده در پرونده مدرسان و فراگیران.",
+      "requiredFields": "عنوان در سه تب مستقل: مقطع تحصیلی، رشته تحصیلی، گرایش.",
+      "rules": [
+        "فقط موارد فعال در فرم‌های مدرس و فراگیر نمایش داده می‌شوند.",
+        "به‌جای حذف قطعی موارد استفاده‌شده، غیرفعال‌سازی توصیه می‌شود."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "grading_patterns": {
+      "addLabel": "افزودن الگوی نمره‌دهی",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "عنوان الگو",
+        "روش محاسبه",
+        "حداکثر / قبولی",
+        "تعداد ورودی",
+        "وضعیت"
+      ],
+      "formType": "custom_grading",
+      "summary": "تعریف الگوهای نمره‌دهی با سه روش محاسبه و پشتیبانی از حداکثر ۱۰ ورودی قابل تعریف.",
+      "requiredFields": "عنوان، روش محاسبه (پایان‌ترم / میان‌ترم و پایان‌ترم / میانگین چند ورودی تا ۱۰ مورد)، حداکثر نمره، حداقل نمره قبولی.",
+      "rules": [
+        "با انتخاب هر روش، فقط فیلدهای مرتبط نمایش داده می‌شوند.",
+        "در روش چندورودی امکان افزودن و حذف ردیف‌ها تا سقف ۱۰ ورودی با عنوان دلخواه وجود دارد.",
+        "ابهام مستند: فرمول دقیق روش دوم (جمع یا میانگین تقسیم بر ۲) نیازمند تأیید نهایی مالک آموزش است."
+      ],
+      "sensitive": false,
+      "fields": [
+        {
+          "name": "gpTitle",
+          "label": "عنوان الگوی نمره‌دهی",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "gpMax",
+          "label": "حداکثر نمره",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "name": "gpPass",
+          "label": "حداقل نمره قبولی",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "name": "method",
+          "label": "روش محاسبه",
+          "type": "select",
+          "required": true,
+          "options": [
+            "فقط پایان‌ترم",
+            "میان‌ترم و پایان‌ترم",
+            "میانگین چند ورودی"
+          ]
+        },
+        {
+          "name": "inputs",
+          "label": "عناوین ورودی‌ها (هر خط یک عنوان، حداکثر ۱۰)",
+          "type": "textarea",
+          "required": true,
+          "when": {
+            "field": "method",
+            "values": [
+              "میانگین چند ورودی"
+            ]
+          }
+        }
+      ],
+      "mode": "draft"
+    },
+    "edu_calendar": {
+      "addLabel": "برنامه‌ریزی جلسات تقویم",
+      "filters": [
+        "unit",
+        "center",
+        "term"
+      ],
+      "columns": [
+        "درس",
+        "مدرس",
+        "روزهای هفته",
+        "تعداد جلسات",
+        "بازه تولیدشده (با رد تعطیلات)",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "course",
+          "label": "نام درس",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "instructor",
+          "label": "مدرس",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "days",
+          "label": "روزهای هفته",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "sessions",
+          "label": "تعداد جلسات",
+          "required": true,
+          "type": "number",
+          "min": 0
+        },
+        {
+          "name": "startDate",
+          "label": "تاریخ شروع",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "includeFridays",
+          "label": "لحاظ کردن روزهای جمعه در تولید جلسات",
+          "type": "checkbox",
+          "full": true
+        },
+        {
+          "name": "center",
+          "label": "مرکز",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "term",
+          "label": "ترم",
+          "type": "select",
+          "required": true,
+          "options": []
+        }
+      ],
+      "summary": "نمایش و تولید هوشمند تاریخ جلسات دروس با رد کردن روزهای تعطیل و مناسبت‌ها.",
+      "requiredFields": "مرکز، ترم، گروه آموزشی، درس، مدرس، روزهای هفته، تعداد جلسات، سال/بازه و لحاظ کردن جمعه‌ها.",
+      "rules": [
+        "پیش‌نمایش تاریخ‌های تولیدشده و هشدار تعارض باید پیش از ذخیره نمایش داده شود.",
+        "تغییر تعداد جلسات یا گزینه جمعه‌ها، پیش‌نمایش تقویم را به‌روز می‌کند."
+      ],
+      "sensitive": false,
+      "mode": "simulation"
+    },
+    "job_defs": {
+      "addLabel": "افزودن تعریف شغلی",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "عنوان",
+        "دسته‌بندی واژه‌نامه",
+        "وضعیت"
+      ],
+      "subTabs": [
+        "شغل",
+        "وضعیت شغلی",
+        "دستگاه محل اشتغال",
+        "محل اشتغال"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "name",
+          "label": "عنوان تعریف شغلی",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "desc",
+          "label": "توضیحات",
+          "type": "text"
+        }
+      ],
+      "summary": "چهار واژه‌نامه مستقل برای اطلاعات شغلی مدرسان و فراگیران.",
+      "requiredFields": "چهار تب: شغل، وضعیت شغلی، دستگاه محل اشتغال، محل اشتغال.",
+      "rules": [
+        "تغییر عنوان موردی که در پرونده‌ها ثبت شده نباید سوابق گذشته را مخدوش کند؛ غیرفعال‌سازی توصیه می‌شود."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "acquaintance_defs": {
+      "addLabel": "افزودن گزینه جدید",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "عنوان",
+        "نوع واژه‌نامه",
+        "وضعیت"
+      ],
+      "subTabs": [
+        "نحوه آشنایی",
+        "آشنایی با کامپیوتر"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "name",
+          "label": "عنوان",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "summary": "دو فهرست مستقل برای ثبت کانال آشنایی و میزان مهارت رایانه‌ای اشخاص.",
+      "requiredFields": "فیلد نام در دو تب مستقل: نحوه آشنایی و آشنایی با کامپیوتر.",
+      "rules": [
+        "قابلیت مشاهده، ایجاد، ویرایش و چاپ در فرم‌های اشخاص."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "employment_insurance": {
+      "addLabel": "افزودن مورد جدید",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "عنوان / سال مؤثر",
+        "جزئیات / نرخ محاسبه‌شده",
+        "وضعیت"
+      ],
+      "subTabs": [
+        "نوع استخدام",
+        "نوع قرارداد",
+        "وضعیت کارمند",
+        "رتبه علمی",
+        "نحوه همکاری",
+        "وضعیت بیمه",
+        "سازمان بیمه",
+        "نرخ سالانه حقوق و مالیات"
+      ],
+      "formType": "custom_employment_tax",
+      "summary": "واژه‌نامه‌های منابع انسانی و بیمه به همراه تب نرخ سالانه حقوق و معافیت مالیاتی (بخش ۴.۴ سند).",
+      "requiredFields": "۷ تب واژه‌نامه‌ای + تب نرخ سالانه حقوق (سال مؤثر، مبلغ حقوق، مبلغ روزانه خودکار = مبلغ/۳۰، سقف معافیت مالیاتی).",
+      "rules": [
+        "مبلغ روزانه به‌صورت خودکار از تقسیم مبلغ حقوق بر ۳۰ محاسبه می‌شود و دستی ویرایش‌پذیر نیست.",
+        "برای موارد مصرف‌شده در پرونده‌ها، غیرفعال‌سازی امن‌تر از حذف قطعی است."
+      ],
+      "sensitive": false,
+      "fields": [
+        {
+          "name": "dictName",
+          "label": "عنوان",
+          "type": "text",
+          "required": true,
+          "exceptTab": "نرخ سالانه حقوق و مالیات"
+        },
+        {
+          "name": "dictDesc",
+          "label": "توضیحات",
+          "type": "text",
+          "required": false,
+          "exceptTab": "نرخ سالانه حقوق و مالیات"
+        },
+        {
+          "name": "taxYear",
+          "label": "سال مؤثر",
+          "type": "text",
+          "required": true,
+          "onlyTab": "نرخ سالانه حقوق و مالیات"
+        },
+        {
+          "name": "monthlySalary",
+          "label": "مبلغ مبنای حقوق (ریال)",
+          "type": "number",
+          "required": true,
+          "onlyTab": "نرخ سالانه حقوق و مالیات",
+          "min": 0
+        },
+        {
+          "name": "taxExempt",
+          "label": "سقف معافیت مالیاتی (ریال)",
+          "type": "number",
+          "required": true,
+          "onlyTab": "نرخ سالانه حقوق و مالیات",
+          "min": 0
+        }
+      ],
+      "mode": "draft"
+    },
+    "certificate_types": {
+      "addLabel": "افزودن نوع گواهینامه",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "نام نوع گواهینامه",
+        "کد مرجع",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "name",
+          "label": "نام نوع گواهینامه",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "code",
+          "label": "کد مرجع",
+          "type": "text"
+        }
+      ],
+      "summary": "تعریف انواع گواهینامه‌های قابل صدور برای فراگیران.",
+      "requiredFields": "نام نوع گواهینامه.",
+      "rules": [
+        "عملیات مشاهده، ایجاد، ویرایش و غیرفعال‌سازی مطابق مجوز."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "objection_defs": {
+      "addLabel": "افزودن مورد اعتراض",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "عنوان",
+        "بخش",
+        "وضعیت"
+      ],
+      "subTabs": [
+        "نوع اعتراض",
+        "نتیجه اعتراض"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "name",
+          "label": "عنوان",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "summary": "واژه‌نامه دو تبی برای دسته‌بندی انواع اعتراض و نتایج رسیدگی.",
+      "requiredFields": "دو تب مستقل: نوع اعتراض و نتیجه اعتراض با فیلد نام.",
+      "rules": [
+        "عملیات مشاهده، ایجاد، ویرایش و بایگانی مطابق مجوز."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "instructors": {
+      "addLabel": "افزودن پرونده مدرس (۶ تب)",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "نام و نام خانوادگی",
+        "کد ملی",
+        "گروه آموزشی",
+        "مدرک تحصیلی",
+        "وضعیت پرونده مالی",
+        "وضعیت"
+      ],
+      "formType": "custom_instructor",
+      "summary": "پرونده جامع مدرسان در ۶ تب تخصصی با ذخیره پیش‌نویس و امنیت بالای حساب و اطلاعات بانکی.",
+      "requiredFields": "۶ تب: ۱) حساب کاربری ۲) اطلاعات شخصی ۳) اطلاعات تحصیلی ۴) توانمندی تدریس و شغل ۵) اطلاعات بانکی ۶) سایر اطلاعات.",
+      "rules": [
+        "از ساخت رمز پیش‌فرض برابر کد ملی یا ارسال رمز با پیامک خودداری شود؛ صرفاً فعال‌سازی امن.",
+        "کد ملی، مدارک و اطلاعات بانکی فقط برای نقش مجاز نمایش داده شوند.",
+        "فیلدهای نظام مهندسی اختیاری هستند و ذخیره مرحله‌ای (پیش‌نویس) پشتیبانی می‌شود."
+      ],
+      "sensitive": true,
+      "fields": [
+        {
+          "name": "inNid",
+          "label": "کد ملی (استعلام خودکار حساب موجود)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "inMob",
+          "label": "شماره موبایل",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "inName",
+          "label": "نام و نام خانوادگی",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "inFather",
+          "label": "نام پدر",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inGender",
+          "label": "جنسیت",
+          "type": "select",
+          "required": false,
+          "options": [
+            "مرد",
+            "زن"
+          ]
+        },
+        {
+          "name": "inMarital",
+          "label": "وضعیت تأهل",
+          "type": "select",
+          "required": false,
+          "options": [
+            "متأهل",
+            "مجرد"
+          ]
+        },
+        {
+          "name": "inBirth",
+          "label": "تاریخ تولد",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inEmail",
+          "label": "ایمیل",
+          "type": "email",
+          "required": false
+        },
+        {
+          "name": "inDeg",
+          "label": "مقطع تحصیلی",
+          "type": "select",
+          "required": false,
+          "options": [
+            "کارشناسی",
+            "کارشناسی ارشد",
+            "دکتری تخصصی"
+          ]
+        },
+        {
+          "name": "inMajor",
+          "label": "رشته و گرایش",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inUni",
+          "label": "دانشگاه محل تحصیل",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inEng",
+          "label": "شماره نظام مهندسی (اختیاری)",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inJobStat",
+          "label": "وضعیت شغلی",
+          "type": "select",
+          "required": false,
+          "options": [
+            "شاغل تمام‌وقت",
+            "آزاد / خویش‌فرما"
+          ]
+        },
+        {
+          "name": "inJob",
+          "label": "شغل و دستگاه محل اشتغال",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inSheba",
+          "label": "شماره شبا (دسترسی محدود)",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inCard",
+          "label": "شماره کارت",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inBank",
+          "label": "نام بانک و شعبه",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inFinFile",
+          "label": "وضعیت فایل اطلاعات مالی",
+          "type": "select",
+          "required": false,
+          "options": [
+            "ارسال‌شده",
+            "ارسال‌نشده",
+            "ویرایش‌شده"
+          ]
+        },
+        {
+          "name": "inPc",
+          "label": "میزان آشنایی با کامپیوتر",
+          "type": "select",
+          "required": false,
+          "options": [
+            "مقدماتی",
+            "متوسط",
+            "پیشرفته"
+          ]
+        },
+        {
+          "name": "inStart",
+          "label": "تاریخ شروع همکاری",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "inSite",
+          "label": "وب‌سایت استاد",
+          "type": "url",
+          "required": false
+        },
+        {
+          "name": "skills",
+          "label": "توانمندی تدریس",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "mode": "simulation"
+    },
+    "applicant_approval": {
+      "addLabel": "تأیید گروهی انتخاب‌شده‌ها",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "نام متقاضی",
+        "کد ملی",
+        "مقطع / رشته",
+        "درس پیشنهادی",
+        "سابقه تدریس",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "dateFrom",
+          "label": "از تاریخ ثبت درخواست",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "dateTo",
+          "label": "تا تاریخ ثبت درخواست",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "note",
+          "label": "توضیح تأییدکننده",
+          "type": "textarea",
+          "full": true
+        }
+      ],
+      "summary": "بررسی و تأیید متقاضیان تدریس در بازه تاریخ و تبدیل امن آن‌ها به پرونده مدرس.",
+      "requiredFields": "بازه تاریخ، کد ملی، نام، جنسیت، تماس، تولد، شهر، تأهل، مقطع/رشته، درس پیشنهادی، سابقه تدریس.",
+      "rules": [
+        "پیش از تأیید، خلاصه تعداد انتخاب‌شده و هشدار نمایش داده شود.",
+        "موارد قبلاً تبدیل‌شده وضعیت مشخص دارند تا از دوباره‌کاری جلوگیری شود."
+      ],
+      "sensitive": true,
+      "mode": "simulation"
+    },
+    "placement_examiners": {
+      "addLabel": "تخصیص تعیین‌کننده سطح",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "مرکز",
+        "نام و نام خانوادگی",
+        "کد ملی",
+        "تخصص تعیین سطح",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "center",
+          "label": "مرکز",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "nationalId",
+          "label": "جست‌وجو با کد ملی",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "specialty",
+          "label": "حوزه تعیین سطح",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "summary": "تخصیص افراد مجاز به عنوان تعیین‌کننده سطح به تفکیک هر مرکز.",
+      "requiredFields": "انتخاب مرکز + جست‌وجوی کد ملی و نمایش نام حساب تطبیق‌یافته پیش از تخصیص.",
+      "rules": [
+        "امکان ایجاد، مشاهده، ویرایش و حذف به تفکیک مرکز."
+      ],
+      "sensitive": true,
+      "mode": "simulation"
+    },
+    "instructor_availability": {
+      "addLabel": "ثبت بازه آزاد جدید",
+      "filters": [
+        "unit",
+        "center"
+      ],
+      "columns": [
+        "مدرس",
+        "کد ملی",
+        "ماه / سال",
+        "روزهای آزاد",
+        "ساعت‌های علامت‌خورده (۸ تا ۲۳)",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "nationalId",
+          "label": "کد ملی مدرس",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "month",
+          "label": "ماه",
+          "type": "select",
+          "options": [
+            "مهر ۱۴۰۵",
+            "آبان ۱۴۰۵",
+            "آذر ۱۴۰۵",
+            "دی ۱۴۰۵"
+          ]
+        },
+        {
+          "name": "days",
+          "label": "روزهای هفته",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "hours",
+          "label": "بازه ساعتی (۸ تا ۲۳)",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "summary": "مشاهده جدول سالانه زمان‌های آزاد مدرس در بازه ساعت ۸ تا ۲۳.",
+      "requiredFields": "جست‌وجو با کد ملی مدرس، جدول ماه‌ها، هفت روز هفته و ساعات ۸ تا ۲۳.",
+      "rules": [
+        "امکان گزارش، چاپ و حذف با تأیید مرحله‌ای و ثبت ردپای تغییر."
+      ],
+      "sensitive": true,
+      "mode": "simulation"
+    },
+    "system_users": {
+      "addLabel": "افزودن کاربر سامانه",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "نام و نام خانوادگی",
+        "کد ملی",
+        "مراکز مجاز",
+        "نقش اصلی",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "nationalId",
+          "label": "کد ملی",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "mobile",
+          "label": "شماره موبایل (ارسال لینک فعال‌سازی امن)",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "fullName",
+          "label": "نام و نام خانوادگی",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "centers",
+          "label": "مراکز مجاز دسترسی",
+          "type": "select",
+          "options": []
+        }
+      ],
+      "summary": "مدیریت کاربران اداری سامانه با فرم تب‌بندی‌شده و غیرفعال‌سازی امن بدون حذف سوابق.",
+      "requiredFields": "اطلاعات حساب، شخصی، مراکز مجاز، مالی (کارت/شبا) و مدارک.",
+      "rules": [
+        "غیرفعال‌سازی ورود را متوقف می‌کند اما سوابق عملکردی را حذف نمی‌کند.",
+        "فعال/غیرفعال‌سازی نیازمند تأیید، ثبت دلیل و ردپای تغییر است."
+      ],
+      "sensitive": true,
+      "mode": "simulation"
+    },
+    "learners": {
+      "addLabel": "افزودن فراگیر جدید",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "نام و نام خانوادگی",
+        "کد ملی",
+        "وضعیت دانشجویی",
+        "نوع تخفیف",
+        "وضعیت"
+      ],
+      "formType": "custom_learner",
+      "summary": "پرونده چندتبی فراگیران شامل بخش شرطی دانشجو بودن و مدارک هویتی.",
+      "requiredFields": "حساب کاربری، شخصی، تحصیلات (شرطی دانشجو)، شغل، نحوه آشنایی و مدارک.",
+      "rules": [
+        "اگر «دانشجو است» فعال شود، فیلدهای کد دانشجویی، دانشگاه و رشته نمایش داده می‌شوند.",
+        "در ساخت حساب جدید پیامک حاوی رمز عبور ارسال نمی‌شود؛ فقط لینک فعال‌سازی امن."
+      ],
+      "sensitive": true,
+      "fields": [
+        {
+          "name": "lrnNid",
+          "label": "کد ملی",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "lrnMob",
+          "label": "موبایل (ارسال لینک فعال‌سازی امن)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "lrnName",
+          "label": "نام و نام خانوادگی",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "lrnDeg",
+          "label": "مقطع تحصیلی",
+          "type": "select",
+          "required": false,
+          "options": [
+            "دیپلم",
+            "کارشناسی",
+            "کارشناسی ارشد",
+            "دکتری"
+          ]
+        },
+        {
+          "name": "stCode",
+          "label": "کد دانشجویی",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "student",
+            "values": [
+              true
+            ]
+          }
+        },
+        {
+          "name": "stUni",
+          "label": "نام دانشگاه",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "student",
+            "values": [
+              true
+            ]
+          }
+        },
+        {
+          "name": "stMajor",
+          "label": "رشته تحصیلی",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "student",
+            "values": [
+              true
+            ]
+          }
+        },
+        {
+          "name": "student",
+          "label": "دانشجو است",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "mode": "simulation"
+    },
+    "account_control": {
+      "addLabel": "بازیابی دسترسی امن",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "کاربر",
+        "کد ملی",
+        "آخرین ورود",
+        "وضعیت حساب",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "nationalId",
+          "label": "شناسه / کد ملی کاربر",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "action",
+          "label": "نوع عملیات امنیتی",
+          "type": "select",
+          "options": [
+            "ارسال لینک یک‌بارمصرف بازنشانی رمز (کوتاه‌عمر)",
+            "غیرفعال‌سازی موقت حساب",
+            "فعال‌سازی مجدد حساب"
+          ]
+        },
+        {
+          "name": "reason",
+          "label": "علت اقدام (ثبت در لاگ امنیتی)",
+          "required": true,
+          "type": "textarea",
+          "full": true
+        }
+      ],
+      "summary": "دو مسیر بازیابی دسترسی و فعال/غیرفعال‌سازی حساب با رعایت استانداردهای امنیتی.",
+      "requiredFields": "جست‌وجوی کاربر با شناسه مجاز و نمایش مشخصات پیش از اقدام.",
+      "rules": [
+        "تعارض امنیتی سند حل شده است: رمز عبور جدید هرگز توسط اپراتور تعیین یا پیامک نمی‌شود؛ صرفاً لینک/کد یک‌بارمصرف کوتاه‌عمر ارسال می‌شود."
+      ],
+      "sensitive": true,
+      "mode": "simulation"
+    },
+    "access_levels": {
+      "addLabel": "تعریف سطح دسترسی جدید",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "نام سطح دسترسی",
+        "دامنه سازمانی",
+        "تعداد مجوزها",
+        "کاربران تخصیص‌یافته",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "name",
+          "label": "نام سطح دسترسی",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "scope",
+          "label": "دامنه سازمانی",
+          "type": "select",
+          "options": [
+            "کل سامانه",
+            "سطح واحد",
+            "سطح مرکز"
+          ]
+        },
+        {
+          "name": "perms",
+          "label": "مجوزهای عملیاتی (مشاهده، ایجاد، ویرایش، بایگانی، چاپ)",
+          "type": "textarea",
+          "full": true
+        }
+      ],
+      "summary": "تعریف سطوح دسترسی تفکیک‌شده (مشاهده، ایجاد، ویرایش، بایگانی، چاپ) و تخصیص به کاربران.",
+      "requiredFields": "نام سطح دسترسی، فهرست گروه‌بندی‌شده مجوزها، تخصیص به یک یا چند کاربر.",
+      "rules": [
+        "مجوزهای دامنه‌ای (واحد/مرکز) از مجوزهای عملیاتی تفکیک می‌شوند.",
+        "پیش از ذخیره تخصیص، خلاصه سطح و تعداد کاربران نمایش داده شود."
+      ],
+      "sensitive": false,
+      "mode": "simulation"
+    },
+    "learner_restrictions": {
+      "addLabel": "ثبت محدودیت فراگیر",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "نام / عنوان",
+        "کد ملی / کد",
+        "علت محدودیت",
+        "تاریخ و ثبت‌کننده",
+        "وضعیت"
+      ],
+      "subTabs": [
+        "افراد محدودشده",
+        "دسته‌بندی علل محدودیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "nationalId",
+          "label": "جست‌وجوی کد ملی / نام فراگیر",
+          "required": true,
+          "type": "text",
+          "onlyTab": "افراد محدودشده"
+        },
+        {
+          "name": "category",
+          "label": "علت محدودیت از دسته‌بندی",
+          "type": "select",
+          "options": [
+            "بدهی معوقه شهریه",
+            "تخلف انضباطی یا آموزشی",
+            "نقص مدارک هویتی"
+          ],
+          "onlyTab": "افراد محدودشده"
+        },
+        {
+          "name": "desc",
+          "label": "شرح و مستندات (نمایش دلیل به کاربر)",
+          "required": true,
+          "type": "textarea",
+          "full": true,
+          "onlyTab": "افراد محدودشده"
+        },
+        {
+          "name": "categoryName",
+          "label": "عنوان دسته‌بندی",
+          "type": "text",
+          "required": true,
+          "onlyTab": "دسته‌بندی علل محدودیت"
+        },
+        {
+          "name": "categoryNotes",
+          "label": "توضیحات",
+          "type": "textarea",
+          "required": false,
+          "onlyTab": "دسته‌بندی علل محدودیت"
+        }
+      ],
+      "summary": "مدیریت دسته‌بندی علل و اعمال/رفع محدودیت دسترسی فراگیران با ردپای کامل.",
+      "requiredFields": "زیرتب دسته‌بندی + افراد محدودشده (کد ملی، علت، تاریخ، ثبت‌کننده و مسیر رفع محدودیت).",
+      "rules": [
+        "به‌دلیل اثر جدی روی دسترسی فراگیر، ثبت و رفع محدودیت نیازمند تأیید ثانویه است."
+      ],
+      "sensitive": true,
+      "mode": "simulation"
+    },
+    "eval_forms": {
+      "addLabel": "ساخت فرم ارزیابی جدید",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "نام فرم",
+        "نوع فرم",
+        "تعداد سؤالات",
+        "حداکثر امتیاز / قبولی",
+        "نسخه",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "name",
+          "label": "نام فرم ارزیابی",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "label": "نوع فرم",
+          "type": "select",
+          "required": true,
+          "options": [
+            "مدرس",
+            "فراگیر",
+            "تعیین سطح زبان"
+          ]
+        },
+        {
+          "name": "maxScore",
+          "label": "حداکثر امتیاز",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "name": "minPass",
+          "label": "حداقل امتیاز قبولی",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "name": "questions",
+          "label": "تعریف سؤالات (چهارگزینه‌ای/تشریحی و بارم)",
+          "type": "textarea",
+          "full": true
+        }
+      ],
+      "summary": "طراحی فرم‌های سه‌گانه ارزیابی (مدرس، فراگیر، تعیین سطح) با کنترل بارم و نسخه‌بندی.",
+      "requiredFields": "نام فرم، نوع، سؤالات (چهارگزینه‌ای/تشریحی، بارم/وزن، قابلیت نمایش)، حداکثر امتیاز و حداقل قبولی.",
+      "rules": [
+        "فرم فعال استفاده‌شده ویرایش ساختاری مستقیم نمی‌شود؛ نسخه جدید ساخته می‌شود تا نتایج قبلی حفظ شود.",
+        "مجموع بارم سؤالات با حداکثر امتیاز بررسی می‌شود."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "instructor_eval_assign": {
+      "addLabel": "تخصیص فرم ارزیابی به درس",
+      "filters": [
+        "unit",
+        "center",
+        "term",
+        "status"
+      ],
+      "columns": [
+        "فرم انتخاب‌شده",
+        "مرکز / ترم",
+        "درس",
+        "مدرس",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "form",
+          "label": "انتخاب فرم ارزیابی مدرس",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "center",
+          "label": "مرکز",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "term",
+          "label": "ترم",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "course",
+          "label": "درس",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "summary": "تخصیص فرم‌های ساخته‌شده ارزیابی مدرس بر اساس مرکز، ترم و درس.",
+      "requiredFields": "انتخاب فرم، مرکز، ترم، درس و نمایش خلاصه دامنه تخصیص پیش از ثبت.",
+      "rules": [
+        "مسیر بازگشت سریع برای انتخاب فرم دیگر پیش‌بینی شده است."
+      ],
+      "sensitive": false,
+      "mode": "simulation"
+    },
+    "course_survey": {
+      "addLabel": "تخصیص نظرسنجی به فراگیران درس",
+      "filters": [
+        "unit",
+        "center",
+        "term",
+        "status"
+      ],
+      "columns": [
+        "فرم نظرسنجی",
+        "درس",
+        "تعداد مخاطبان (فراگیران)",
+        "پاسخ‌دهی شروع شده؟",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "form",
+          "label": "فرم نظرسنجی فراگیر",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "course",
+          "label": "انتخاب درس (تخصیص پیش‌فرض به همه فراگیران)",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "summary": "تخصیص نظرسنجی درس به‌صورت پیش‌فرض به تمامی فراگیران همان درس.",
+      "requiredFields": "انتخاب فرم فراگیر، درس و نمایش تعداد مخاطبان پیش از ذخیره.",
+      "rules": [
+        "تغییر تخصیص پس از شروع پاسخ‌گویی نیازمند هشدار و تأیید صریح است."
+      ],
+      "sensitive": false,
+      "mode": "simulation"
+    },
+    "discount_types": {
+      "addLabel": "تعریف نوع تخفیف جدید",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "نام تخفیف",
+        "نوع / مقدار (عمومی • تخصصی)",
+        "قانون محدودیت",
+        "قابلیت ترکیب",
+        "وضعیت"
+      ],
+      "formType": "custom_discount",
+      "summary": "تعریف قواعد تخفیف (درصدی/مبلغی، عمومی/تخصصی، محدودیت تعداد و بازه زمانی و تخفیف در اختیار مدیر).",
+      "requiredFields": "نام، نوع، مقدار عمومی/تخصصی، محدودیت تعداد، محدودیت زمانی، قابلیت ترکیب، گزینه در اختیار مدیر.",
+      "rules": [
+        "بدون تعداد و بازه = دائمی | تعداد + بازه = تا سقف تعداد در بازه | فقط تعداد = محدود به تعداد | فقط بازه = نامحدود در بازه.",
+        "تاریخ پایان نمی‌تواند پیش از تاریخ شروع باشد."
+      ],
+      "sensitive": false,
+      "fields": [
+        {
+          "name": "dName",
+          "label": "نام تخفیف",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "dType",
+          "label": "نوع تخفیف",
+          "type": "select",
+          "required": true,
+          "options": [
+            "درصدی",
+            "مبلغی (ریال)"
+          ]
+        },
+        {
+          "name": "dGen",
+          "label": "مقدار برای دروس عمومی",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "name": "dSpec",
+          "label": "مقدار برای دروس تخصصی",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "name": "dCount",
+          "label": "سقف تعداد استفاده",
+          "type": "number",
+          "required": false,
+          "when": {
+            "field": "limitCount",
+            "values": [
+              true
+            ]
+          },
+          "min": 0
+        },
+        {
+          "name": "dStart",
+          "label": "تاریخ شروع",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "limitTime",
+            "values": [
+              true
+            ]
+          }
+        },
+        {
+          "name": "dEnd",
+          "label": "تاریخ پایان",
+          "type": "text",
+          "required": false,
+          "when": {
+            "field": "limitTime",
+            "values": [
+              true
+            ]
+          }
+        },
+        {
+          "name": "limitCount",
+          "label": "محدودیت تعداد",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "name": "limitTime",
+          "label": "محدودیت زمانی",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "name": "stackable",
+          "label": "قابل ترکیب",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "mode": "draft"
+    },
+    "discount_assign": {
+      "addLabel": "تخصیص فردی / گروهی (اکسل)",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "عنوان تخفیف",
+        "هدف تخصیص",
+        "کد تخفیف / کلمه دلخواه",
+        "شرط زمانی",
+        "تعداد مشمول",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "discount",
+          "label": "انتخاب نوع تخفیف",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "target",
+          "label": "هدف تخصیص",
+          "type": "select",
+          "required": true,
+          "options": [
+            "فرد (جست‌وجو با کد ملی)",
+            "گروه فراگیران (ورود فایل اکسل کد ملی)",
+            "درس مشخص"
+          ]
+        },
+        {
+          "name": "code",
+          "label": "کلمه دلخواه / کد تخفیف",
+          "type": "text"
+        },
+        {
+          "name": "duplicateRule",
+          "label": "رفتار در موارد تکراری",
+          "type": "select",
+          "options": [
+            "رد موارد تکراری (پیش‌فرض امن)",
+            "جایگزینی با تأیید اپراتور"
+          ]
+        }
+      ],
+      "summary": "تخصیص تخفیف به فرد، درس یا گروه فراگیران از طریق فایل اکسل با پیش‌نمایش خطاها.",
+      "requiredFields": "هدف تخصیص، کد ملی/اکسل، کد دلخواه، شرط زمانی (بازه یا ۳ روز مانده به کلاس).",
+      "rules": [
+        "پیش از ثبت اکسل، پیش‌نمایش ردیف‌های معتبر، ناموجود و تکراری نمایش داده می‌شود.",
+        "انتخاب پیش‌فرض برای تکراری‌ها «رد موارد تکراری» است نه جایگزینی خودکار."
+      ],
+      "sensitive": false,
+      "mode": "simulation"
+    },
+    "course_reg_link": {
+      "addLabel": "تولید لینک ثبت‌نام درس",
+      "filters": [
+        "unit",
+        "center",
+        "term",
+        "status"
+      ],
+      "columns": [
+        "درس",
+        "مرکز / ترم",
+        "لینک کوتاه",
+        "تعداد کلیک",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "center",
+          "label": "مرکز",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "term",
+          "label": "ترم",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "course",
+          "label": "درس مقصد",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "summary": "ساخت لینک اختصاصی و لینک کوتاه ثبت‌نام درس به همراه آمار کلیک.",
+      "requiredFields": "مسیر انتخاب واحد ← مرکز ← ترم ← درس، لینک کامل، لینک کوتاه و آمار کلیک.",
+      "rules": [
+        "قبل از ساخت، خلاصه مقصد و وضعیت فعال بودن درس نمایش داده شود."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "term_schedule_link": {
+      "addLabel": "تولید لینک برنامه ترم",
+      "filters": [
+        "unit",
+        "center",
+        "term",
+        "status"
+      ],
+      "columns": [
+        "مرکز",
+        "ترم",
+        "لینک برنامه اعلام‌شده",
+        "تعداد کلیک",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "center",
+          "label": "مرکز",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "term",
+          "label": "ترم",
+          "type": "select",
+          "required": true,
+          "options": []
+        }
+      ],
+      "summary": "لینک یکتا و کوتاه برای نمایش کل برنامه دروس اعلام‌شده یک مرکز در ترم همراه با دکمه ثبت‌نام هر درس.",
+      "requiredFields": "واحد ← مرکز ← ترم، لینک یکتا/کوتاه، آمار کلیک و حذف.",
+      "rules": [
+        "هر درس در صفحه مقصد دارای دکمه مستقیم ثبت‌نام است."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "center_vision": {
+      "addLabel": "ثبت چشم‌انداز جدید",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "نام چشم‌انداز",
+        "مرکز / سال",
+        "هدف کل فراگیر (۸ دسته)",
+        "رشد هدف / تحقق فعلی",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "name",
+          "label": "نام چشم‌انداز",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "year",
+          "label": "سال مؤثر",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "targetTotal",
+          "label": "هدف تعداد فراگیر (تفکیک ۸ دسته)",
+          "required": true,
+          "type": "number",
+          "min": 0
+        },
+        {
+          "name": "growthStudent",
+          "label": "درصد رشد فراگیر",
+          "type": "number",
+          "min": 0
+        },
+        {
+          "name": "growthIncome",
+          "label": "درصد رشد درآمد",
+          "type": "number",
+          "min": 0
+        },
+        {
+          "name": "center",
+          "label": "مرکز",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "targetعمومیآزادحضوری",
+          "label": "عمومی / آزاد / حضوری",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "targetعمومیآزادمجازی",
+          "label": "عمومی / آزاد / مجازی",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "targetعمومیقراردادیحضوری",
+          "label": "عمومی / قراردادی / حضوری",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "targetعمومیقراردادیمجازی",
+          "label": "عمومی / قراردادی / مجازی",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "targetتخصصیآزادحضوری",
+          "label": "تخصصی / آزاد / حضوری",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "targetتخصصیآزادمجازی",
+          "label": "تخصصی / آزاد / مجازی",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "targetتخصصیقراردادیحضوری",
+          "label": "تخصصی / قراردادی / حضوری",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "targetتخصصیقراردادیمجازی",
+          "label": "تخصصی / قراردادی / مجازی",
+          "type": "number",
+          "required": false,
+          "min": 0
+        }
+      ],
+      "summary": "هدف‌گذاری سالانه مراکز در ۸ دسته ترکیبی و مقایسه با ثبت‌نام نهایی پایان ترم.",
+      "requiredFields": "نام، مرکز، سال، هدف تعداد فراگیر (عمومی/تخصصی × آزاد/قراردادی × حضوری/مجازی)، درصد رشد فراگیر و درآمد.",
+      "rules": [
+        "امکان چاپ و ارسال گزارش چشم‌انداز به صندوق پیام فرد انتخابی."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "books_list": {
+      "addLabel": "افزودن کتاب جدید",
+      "filters": [
+        "status"
+      ],
+      "columns": [
+        "کد کتاب",
+        "نام فارسی / انگلیسی",
+        "گروه آموزشی",
+        "نوع",
+        "قیمت خرید / فروش (ریال)",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "code",
+          "label": "کد دستی کتاب (یکتا)",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "group",
+          "label": "گروه آموزشی",
+          "type": "select",
+          "options": [
+            "فناوری اطلاعات",
+            "زبان‌های خارجی",
+            "مدیریت و کسب‌وکار"
+          ]
+        },
+        {
+          "name": "faName",
+          "label": "نام فارسی کتاب",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "enName",
+          "label": "نام انگلیسی کتاب",
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "label": "نوع کتاب",
+          "type": "select",
+          "options": [
+            "تخصصی",
+            "عمومی"
+          ]
+        },
+        {
+          "name": "buyPrice",
+          "label": "قیمت خرید (ریال)",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "name": "sellPrice",
+          "label": "قیمت فروش (ریال)",
+          "type": "number",
+          "required": true,
+          "min": 0
+        }
+      ],
+      "summary": "فهرست مرجع کتاب‌های آموزشی با کد دستی یکتا و قیمت خرید و فروش.",
+      "requiredFields": "کد دستی، گروه آموزشی، نام فارسی و انگلیسی، نوع (عمومی/تخصصی)، قیمت خرید/فروش، تصویر و توضیحات.",
+      "rules": [
+        "یکتایی کد کتاب برای جلوگیری از تداخل انبار مراکز کنترل می‌شود."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "book_allocation": {
+      "addLabel": "تخصیص کتاب به مرکز",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "مرکز دریافت‌کننده",
+        "عنوان کتاب",
+        "تعداد",
+        "قیمت واحد / مجموع (ریال)",
+        "تاریخ ارسال",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "center",
+          "label": "مرکز دریافت‌کننده",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "book",
+          "label": "انتخاب کتاب",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "qty",
+          "label": "تعداد",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "name": "date",
+          "label": "تاریخ ارسال (پیش‌فرض امروز)",
+          "type": "text"
+        }
+      ],
+      "summary": "ارسال و شارژ موجودی کتاب برای انبار هر مرکز با محاسبه خودکار مجموع.",
+      "requiredFields": "مرکز دریافت‌کننده، نوع/کتاب، تعداد، قیمت هر کتاب، مجموع محاسبه‌شده، تاریخ ارسال.",
+      "rules": [
+        "موجودی هر مرکز مستقل است و کتاب پس از فروش در همان مرکز محاسبه می‌شود."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    },
+    "book_sales": {
+      "addLabel": "ثبت فاکتور فروش کتاب",
+      "filters": [
+        "unit",
+        "center"
+      ],
+      "columns": [
+        "شماره فاکتور",
+        "مرکز برداشت (انبار)",
+        "خریدار",
+        "اقلام کتاب",
+        "مبلغ نهایی (ریال)",
+        "وضعیت"
+      ],
+      "formType": "custom_book_sale",
+      "summary": "فروش کتاب متصل به موجودی مرکز و درگاه/پوز با قاعده قطعی عدم انتقال میان مراکز.",
+      "requiredFields": "خریدار (نام/کد ملی)، مرکز برداشت، گروه و درس، سبد کتاب، تخفیف درصدی، تأیید مرکز انبار و پرداخت.",
+      "rules": [
+        "قاعده قطعی: کتاب خریداری‌شده از یک مرکز در همان مرکز محاسبه می‌شود و قابل انتقال نیست.",
+        "موجودی منفی مسدود است و فروش فقط پس از پاسخ موفق پرداخت/پوز قطعی می‌شود."
+      ],
+      "sensitive": true,
+      "fields": [
+        {
+          "name": "bsBuyer",
+          "label": "خریدار (نام یا کد ملی)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "bsCenter",
+          "label": "مرکز برداشت انبار",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "bsBook",
+          "label": "کتاب مرتبط با درس",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "bsDisc",
+          "label": "تخفیف درصدی روی مجموع (٪)",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "name": "quantity",
+          "label": "تعداد کتاب",
+          "type": "number",
+          "required": true,
+          "min": 1
+        },
+        {
+          "name": "paymentMethod",
+          "label": "روش پرداخت",
+          "type": "select",
+          "required": true,
+          "options": [
+            "پوز",
+            "درگاه",
+            "نقدی"
+          ]
+        }
+      ],
+      "mode": "simulation"
+    },
+    "sales_management": {
+      "addLabel": "ثبت کتاب جدید برای خریدار",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "شماره فروش",
+        "مرکز",
+        "خریدار",
+        "تاریخ",
+        "مبلغ کل (ریال)",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "buyer",
+          "label": "نام / کد ملی خریدار",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "book",
+          "label": "کتاب جدید برای افزودن",
+          "type": "select",
+          "options": []
+        }
+      ],
+      "summary": "مدیریت فاکتورهای ثبت‌شده فروش و امکان ثبت کتاب جدید برای همان خریدار.",
+      "requiredFields": "فیلتر مرکز، خریدار، کد درس/کتاب و بازه تاریخ.",
+      "rules": [
+        "ثبت کتاب جدید برای خریدار منوط به موجودی انبار همان مرکز و مجوز است."
+      ],
+      "sensitive": false,
+      "mode": "simulation"
+    },
+    "sales_report": {
+      "addLabel": "خروجی گزارش فروش",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "خریدار",
+        "کد ملی",
+        "کتاب / تعداد",
+        "مبلغ خرید / فروش",
+        "شماره فیش و تاریخ",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "from",
+          "label": "از تاریخ",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "to",
+          "label": "تا تاریخ",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "summary": "گزارش جامع فروش کتاب به تفکیک مرکز و بازه تاریخ.",
+      "requiredFields": "نام، کد ملی، کتاب، تعداد، مبلغ خرید/فروش، فیش، تاریخ، وضعیت پرداخت و مجموع.",
+      "rules": [
+        "دسترسی و چاپ محدود به نقش مالی/مرکز است؛ کد ملی در خروجی فقط با مجوز نمایش می‌یابد."
+      ],
+      "sensitive": true,
+      "mode": "report"
+    },
+    "inventory_report": {
+      "addLabel": "چاپ گزارش موجودی",
+      "filters": [
+        "unit",
+        "center"
+      ],
+      "columns": [
+        "کد و عنوان کتاب",
+        "مرکز",
+        "موجود در انبار",
+        "فروخته‌شده",
+        "ارزش خرید / فروش (ریال)",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "center",
+          "label": "مرکز انبار",
+          "type": "select",
+          "options": []
+        }
+      ],
+      "summary": "پایش موجودی لحظه‌ای و تعداد فروخته‌شده هر کتاب در انبار مراکز.",
+      "requiredFields": "کد/عنوان، موجود، فروخته‌شده، مبلغ خرید/فروش، درس/کد درس و مرکز.",
+      "rules": [
+        "موجودی منفی در سیستم مجاز نیست و کتاب‌های کم‌موجودی با بج زرد طلایی هشدار داده می‌شوند."
+      ],
+      "sensitive": false,
+      "mode": "report"
+    },
+    "book_requests": {
+      "addLabel": "ثبت درخواست کتاب جدید",
+      "filters": [
+        "unit",
+        "center",
+        "status"
+      ],
+      "columns": [
+        "شماره درخواست",
+        "مرکز درخواست‌کننده",
+        "عنوان کتاب",
+        "تعداد درخواستی",
+        "تاریخ ثبت",
+        "وضعیت"
+      ],
+      "formType": "standard",
+      "fields": [
+        {
+          "name": "center",
+          "label": "مرکز درخواست‌کننده",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "book",
+          "label": "کتاب موردنیاز",
+          "type": "select",
+          "required": true,
+          "options": []
+        },
+        {
+          "name": "qty",
+          "label": "تعداد درخواستی",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "name": "note",
+          "label": "توضیحات فوریت",
+          "type": "textarea",
+          "full": true
+        }
+      ],
+      "summary": "ثبت و پیگیری درخواست تأمین کتاب از انبار مرکزی برای مراکز آموزشی.",
+      "requiredFields": "مرکز، کتاب، تعداد درخواستی، تاریخ و وضعیت پیگیری.",
+      "rules": [
+        "پس از تأیید، از مسیر «تخصیص کتاب به مرکز» به موجودی انبار اضافه می‌شود."
+      ],
+      "sensitive": false,
+      "mode": "draft"
+    }
+  }
+}

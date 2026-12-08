@@ -1,0 +1,44 @@
+name: MehrYar CRUD acceptance
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main, 'release/**']
+permissions:
+  contents: read
+jobs:
+  real-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify the shipped frontend against its source
+        run: |
+          npm ci --prefix src/frontend/mehr-yar-web
+          npm run lint --prefix src/frontend/mehr-yar-web
+          python3 scripts/package-frontend.py
+          git diff --exit-code -- deployment/frontend deployment/frontend.sha256
+          test -z "$(git ls-files --others --exclude-standard deployment/frontend)"
+      - name: Build and verify real application, including PostgreSQL
+        run: sh scripts/run-acceptance.sh
+      - name: Export initial reviewed migration sources and SQL
+        run: docker buildx build --target migration-export --output type=local,dest=./artifacts/migrations .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: migration-review
+          path: artifacts/migrations/
+      - name: Save tested Linux application image
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          docker tag mehryar-crud:local mehryar-crud:portable
+          mkdir -p artifacts/image
+          docker save mehryar-crud:portable | gzip -c > artifacts/image/mehr-yar-linux.tar.gz
+          (cd artifacts/image && sha256sum mehr-yar-linux.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: tested-linux-container-image
+          path: artifacts/image/

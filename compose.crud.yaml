@@ -1,0 +1,45 @@
+name: mehryar-crud-release
+x-app: &app
+  image: ${MEHRYAR_IMAGE:-mehryar-crud:local}
+  environment:
+    ASPNETCORE_ENVIRONMENT: Production
+    Deployment__Profile: LocalContainer
+    PORT: '8080'
+    ConnectionStrings__Organization: Host=postgres;Port=5432;Database=mehryar_crud_release;Username=mehryar;Password=${POSTGRES_PASSWORD:?Run Accept-MehrYar.ps1}
+    Bootstrap__PasswordHash: ${BOOTSTRAP_HASH:?Run Accept-MehrYar.ps1}
+    Banking__MasterKey: ${BANKING_KEY:?Run Accept-MehrYar.ps1}
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    environment:
+      POSTGRES_DB: mehryar_crud_release
+      POSTGRES_USER: mehryar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run Accept-MehrYar.ps1}
+    volumes:
+      - crud-db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U mehryar -d mehryar_crud_release']
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  migrate:
+    <<: *app
+    command: ['--migrate']
+    restart: 'no'
+  app:
+    <<: *app
+    build:
+      context: .
+    ports:
+      - '127.0.0.1:${MEHRYAR_LOCAL_PORT:-5086}:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+volumes:
+  crud-db:

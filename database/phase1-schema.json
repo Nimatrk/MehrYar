@@ -1,0 +1,3579 @@
+{
+  "external": {
+    "organization.units": "UnitRef",
+    "organization.centers": "CenterRef",
+    "organization.buildings": "BuildingRef",
+    "organization.classrooms": "ClassroomRef",
+    "catalog.edu_groups": "EduGroupRef",
+    "catalog.terms": "TermRef",
+    "catalog.education_defs": "EducationDefRef",
+    "catalog.grading_patterns": "GradingPatternRef",
+    "catalog.job_defs": "JobDefRef",
+    "catalog.acquaintance_defs": "AcquaintanceDefRef",
+    "catalog.employment_insurance": "EmploymentInsuranceRef",
+    "catalog.books_list": "BookRef",
+    "catalog.certificate_types": "CertificateTypeRef",
+    "catalog.objection_defs": "ObjectionDefRef"
+  },
+  "new_tables": {
+    "people.persons": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "national_id_digest": [
+          "x?",
+          null
+        ],
+        "national_id_ciphertext": [
+          "x?",
+          null
+        ],
+        "full_name": [
+          "s200",
+          null
+        ],
+        "father_name": [
+          "s150?",
+          null
+        ],
+        "mobile_ciphertext": [
+          "x?",
+          null
+        ],
+        "email_ciphertext": [
+          "x?",
+          null
+        ],
+        "birth_date_ciphertext": [
+          "x?",
+          null
+        ],
+        "gender": [
+          "s32?",
+          null
+        ],
+        "marital_status": [
+          "s32?",
+          null
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "national_id_digest"
+        ]
+      ],
+      "checks": [
+        "length(national_id_digest) = 32"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "identity.accounts": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "person_id": [
+          "u",
+          "people.persons"
+        ],
+        "issuer": [
+          "s300",
+          null
+        ],
+        "subject": [
+          "s300",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ],
+        "last_login_at": [
+          "t?",
+          null
+        ],
+        "revoked_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "issuer",
+          "subject"
+        ],
+        [
+          "person_id"
+        ]
+      ],
+      "checks": [
+        "status IN ('pending','active','suspended','revoked')"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "identity.roles": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "code": [
+          "s80",
+          null
+        ],
+        "name": [
+          "s150",
+          null
+        ],
+        "description": [
+          "s1000?",
+          null
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "code"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "identity.permissions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "code": [
+          "s150",
+          null
+        ],
+        "description": [
+          "s1000?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "code"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "identity.role_permissions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "role_id": [
+          "u",
+          "identity.roles"
+        ],
+        "permission_id": [
+          "u",
+          "identity.permissions"
+        ]
+      },
+      "unique": [
+        [
+          "role_id",
+          "permission_id"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "identity.scope_grants": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "account_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "role_id": [
+          "u",
+          "identity.roles"
+        ],
+        "unit_id": [
+          "u?",
+          "organization.units"
+        ],
+        "center_id": [
+          "u?",
+          "organization.centers"
+        ],
+        "granted_by": [
+          "u",
+          "identity.accounts"
+        ],
+        "valid_from": [
+          "t",
+          null
+        ],
+        "valid_until": [
+          "t?",
+          null
+        ],
+        "revoked_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [
+        "NOT (unit_id IS NOT NULL AND center_id IS NOT NULL)",
+        "valid_until IS NULL OR valid_until > valid_from"
+      ],
+      "indexes": [
+        [
+          "account_id",
+          "revoked_at"
+        ]
+      ],
+      "composite": []
+    },
+    "identity.account_states": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "account_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "actor_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "previous_status": [
+          "s24",
+          null
+        ],
+        "new_status": [
+          "s24",
+          null
+        ],
+        "reason": [
+          "s1000",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [
+        "new_status IN ('pending','active','suspended','revoked')"
+      ],
+      "indexes": [
+        [
+          "account_id",
+          "created_at_utc"
+        ]
+      ],
+      "composite": []
+    },
+    "identity.activation_challenges": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "account_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "purpose": [
+          "s40",
+          null
+        ],
+        "token_digest": [
+          "x",
+          null
+        ],
+        "expires_at": [
+          "t",
+          null
+        ],
+        "consumed_at": [
+          "t?",
+          null
+        ],
+        "attempt_count": [
+          "i",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "token_digest"
+        ]
+      ],
+      "checks": [
+        "length(token_digest) = 32",
+        "expires_at > created_at_utc",
+        "attempt_count >= 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "identity.sessions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "account_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "session_digest": [
+          "x",
+          null
+        ],
+        "expires_at": [
+          "t",
+          null
+        ],
+        "revoked_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "session_digest"
+        ]
+      ],
+      "checks": [
+        "length(session_digest) = 32",
+        "expires_at > created_at_utc"
+      ],
+      "indexes": [
+        [
+          "account_id",
+          "revoked_at"
+        ]
+      ],
+      "composite": []
+    },
+    "identity.account_security_events": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "account_id": [
+          "u?",
+          "identity.accounts"
+        ],
+        "event_type": [
+          "s80",
+          null
+        ],
+        "correlation_id": [
+          "s100",
+          null
+        ],
+        "outcome": [
+          "s30",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [],
+      "indexes": [
+        [
+          "account_id",
+          "created_at_utc"
+        ]
+      ],
+      "composite": []
+    },
+    "integration.secret_refs": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "provider": [
+          "s80",
+          null
+        ],
+        "secret_locator": [
+          "s400",
+          null
+        ],
+        "version": [
+          "s80?",
+          null
+        ],
+        "revoked_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "provider",
+          "secret_locator"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.bank_accounts": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "account_type": [
+          "s50",
+          null
+        ],
+        "usage": [
+          "s80",
+          null
+        ],
+        "iban_ciphertext": [
+          "x",
+          null
+        ],
+        "iban_digest": [
+          "x",
+          null
+        ],
+        "account_number_ciphertext": [
+          "x?",
+          null
+        ],
+        "card_number_ciphertext": [
+          "x?",
+          null
+        ],
+        "bank_name": [
+          "s150?",
+          null
+        ],
+        "branch": [
+          "s150?",
+          null
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "center_id",
+          "iban_digest"
+        ]
+      ],
+      "checks": [
+        "length(iban_digest) = 32"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.pos_terminals": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "bank_account_id": [
+          "u",
+          "finance.bank_accounts"
+        ],
+        "provider": [
+          "s80",
+          null
+        ],
+        "terminal_code": [
+          "s100",
+          null
+        ],
+        "serial_number": [
+          "s100?",
+          null
+        ],
+        "connection_type": [
+          "s40?",
+          null
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "provider",
+          "terminal_code"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.gateway_configs": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "bank_account_id": [
+          "u",
+          "finance.bank_accounts"
+        ],
+        "provider": [
+          "s80",
+          null
+        ],
+        "merchant_code": [
+          "s150",
+          null
+        ],
+        "secret_ref_id": [
+          "u",
+          "integration.secret_refs"
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "provider",
+          "merchant_code"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.annual_compensation_rules": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "year": [
+          "i",
+          null
+        ],
+        "monthly_salary": [
+          "m",
+          null
+        ],
+        "tax_exemption": [
+          "m",
+          null
+        ],
+        "currency": [
+          "s3",
+          null
+        ],
+        "status": [
+          "s20",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "year",
+          "currency"
+        ]
+      ],
+      "checks": [
+        "year > 0",
+        "monthly_salary >= 0",
+        "tax_exemption >= 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.tax_brackets": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "rule_id": [
+          "u",
+          "finance.annual_compensation_rules"
+        ],
+        "lower_bound": [
+          "m",
+          null
+        ],
+        "upper_bound": [
+          "m?",
+          null
+        ],
+        "rate": [
+          "m",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "rule_id",
+          "lower_bound"
+        ]
+      ],
+      "checks": [
+        "lower_bound >= 0",
+        "upper_bound IS NULL OR upper_bound > lower_bound",
+        "rate BETWEEN 0 AND 100"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "people.instructor_profiles": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "person_id": [
+          "u",
+          "people.persons"
+        ],
+        "education_id": [
+          "u?",
+          "catalog.education_defs"
+        ],
+        "major": [
+          "s200?",
+          null
+        ],
+        "university": [
+          "s200?",
+          null
+        ],
+        "english_level": [
+          "s80?",
+          null
+        ],
+        "job_id": [
+          "u?",
+          "catalog.job_defs"
+        ],
+        "employment_status_id": [
+          "u?",
+          "catalog.job_defs"
+        ],
+        "computer_level_id": [
+          "u?",
+          "catalog.acquaintance_defs"
+        ],
+        "financial_file_status": [
+          "s40?",
+          null
+        ],
+        "start_date": [
+          "d?",
+          null
+        ],
+        "website": [
+          "s500?",
+          null
+        ],
+        "skills": [
+          "s2000?",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "person_id"
+        ]
+      ],
+      "checks": [
+        "status IN ('pending','active','inactive')"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "people.qualifications": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "instructor_id": [
+          "u",
+          "people.instructor_profiles"
+        ],
+        "education_id": [
+          "u?",
+          "catalog.education_defs"
+        ],
+        "title": [
+          "s200",
+          null
+        ],
+        "issuer": [
+          "s200?",
+          null
+        ],
+        "issued_on": [
+          "d?",
+          null
+        ],
+        "evidence_ref": [
+          "s400?",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "people.instructor_bank_refs": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "instructor_id": [
+          "u",
+          "people.instructor_profiles"
+        ],
+        "iban_ciphertext": [
+          "x",
+          null
+        ],
+        "iban_digest": [
+          "x",
+          null
+        ],
+        "card_ciphertext": [
+          "x?",
+          null
+        ],
+        "bank_name": [
+          "s150?",
+          null
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "instructor_id",
+          "iban_digest"
+        ]
+      ],
+      "checks": [
+        "length(iban_digest) = 32"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "people.instructor_applications": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "person_id": [
+          "u",
+          "people.persons"
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "submitted_at": [
+          "t",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ],
+        "note": [
+          "s2000?",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [
+        "status IN ('pending','approved','rejected','withdrawn')"
+      ],
+      "indexes": [
+        [
+          "center_id",
+          "status"
+        ]
+      ],
+      "composite": []
+    },
+    "people.application_decisions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "application_id": [
+          "u",
+          "people.instructor_applications"
+        ],
+        "reviewer_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "decision": [
+          "s24",
+          null
+        ],
+        "note": [
+          "s2000?",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [
+        "decision IN ('approved','rejected','returned')"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "people.conversion_events": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "application_id": [
+          "u",
+          "people.instructor_applications"
+        ],
+        "instructor_id": [
+          "u",
+          "people.instructor_profiles"
+        ],
+        "actor_id": [
+          "u",
+          "identity.accounts"
+        ]
+      },
+      "unique": [
+        [
+          "application_id"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "people.examiner_assignments": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "person_id": [
+          "u",
+          "people.persons"
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "specialty": [
+          "s200",
+          null
+        ],
+        "valid_from": [
+          "d",
+          null
+        ],
+        "valid_until": [
+          "d?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "person_id",
+          "center_id",
+          "specialty",
+          "valid_from"
+        ]
+      ],
+      "checks": [
+        "valid_until IS NULL OR valid_until >= valid_from"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "people.learner_profiles": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "person_id": [
+          "u",
+          "people.persons"
+        ],
+        "education_id": [
+          "u?",
+          "catalog.education_defs"
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "person_id"
+        ]
+      ],
+      "checks": [
+        "status IN ('pending','active','inactive')"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "people.student_profiles": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "learner_id": [
+          "u",
+          "people.learner_profiles"
+        ],
+        "student_code_ciphertext": [
+          "x?",
+          null
+        ],
+        "university": [
+          "s200",
+          null
+        ],
+        "major": [
+          "s200?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "learner_id"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "people.restriction_categories": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "code": [
+          "s80",
+          null
+        ],
+        "name": [
+          "s200",
+          null
+        ],
+        "description": [
+          "s1000?",
+          null
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "code"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "people.learner_restrictions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "learner_id": [
+          "u",
+          "people.learner_profiles"
+        ],
+        "category_id": [
+          "u",
+          "people.restriction_categories"
+        ],
+        "requested_by": [
+          "u",
+          "identity.accounts"
+        ],
+        "reason": [
+          "s2000",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ],
+        "valid_from": [
+          "t",
+          null
+        ],
+        "valid_until": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [
+        "status IN ('pending','active','rejected','revoked')",
+        "valid_until IS NULL OR valid_until > valid_from"
+      ],
+      "indexes": [
+        [
+          "learner_id",
+          "status"
+        ]
+      ],
+      "composite": []
+    },
+    "people.restriction_decisions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "restriction_id": [
+          "u",
+          "people.learner_restrictions"
+        ],
+        "reviewer_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "decision": [
+          "s24",
+          null
+        ],
+        "reason": [
+          "s2000?",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [
+        "decision IN ('approved','rejected','revoked')"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.course_definitions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "edu_group_id": [
+          "u",
+          "catalog.edu_groups"
+        ],
+        "code": [
+          "s80",
+          null
+        ],
+        "title": [
+          "s200",
+          null
+        ],
+        "grading_pattern_id": [
+          "u?",
+          "catalog.grading_patterns"
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "code"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.courses": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "definition_id": [
+          "u",
+          "academic.course_definitions"
+        ],
+        "term_id": [
+          "u",
+          "catalog.terms"
+        ],
+        "code": [
+          "s80",
+          null
+        ],
+        "capacity": [
+          "i",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "term_id",
+          "code"
+        ]
+      ],
+      "checks": [
+        "capacity > 0",
+        "status IN ('draft','published','confirmed','closed','cancelled')"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.course_instructors": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "course_id": [
+          "u",
+          "academic.courses"
+        ],
+        "instructor_id": [
+          "u",
+          "people.instructor_profiles"
+        ],
+        "role": [
+          "s40",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "course_id",
+          "instructor_id"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.enrollments": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "course_id": [
+          "u",
+          "academic.courses"
+        ],
+        "learner_id": [
+          "u",
+          "people.learner_profiles"
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "course_id",
+          "learner_id"
+        ]
+      ],
+      "checks": [
+        "status IN ('pending','registered','withdrawn','completed')"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.calendar_rules": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "course_id": [
+          "u",
+          "academic.courses"
+        ],
+        "start_date": [
+          "d",
+          null
+        ],
+        "session_count": [
+          "i",
+          null
+        ],
+        "include_fridays": [
+          "b",
+          null
+        ],
+        "timezone": [
+          "s80",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [
+        "session_count > 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.calendar_rule_days": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "rule_id": [
+          "u",
+          "academic.calendar_rules"
+        ],
+        "day_of_week": [
+          "i",
+          null
+        ],
+        "start_minute": [
+          "i",
+          null
+        ],
+        "duration_minutes": [
+          "i",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "rule_id",
+          "day_of_week",
+          "start_minute"
+        ]
+      ],
+      "checks": [
+        "day_of_week BETWEEN 0 AND 6",
+        "start_minute BETWEEN 0 AND 1439",
+        "duration_minutes > 0",
+        "start_minute + duration_minutes <= 1440"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.class_sessions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "course_id": [
+          "u",
+          "academic.courses"
+        ],
+        "classroom_id": [
+          "u?",
+          "organization.classrooms"
+        ],
+        "instructor_id": [
+          "u",
+          "people.instructor_profiles"
+        ],
+        "starts_at": [
+          "t",
+          null
+        ],
+        "ends_at": [
+          "t",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "course_id",
+          "starts_at"
+        ]
+      ],
+      "checks": [
+        "ends_at > starts_at",
+        "status IN ('scheduled','held','cancelled')"
+      ],
+      "indexes": [
+        [
+          "classroom_id",
+          "starts_at"
+        ],
+        [
+          "instructor_id",
+          "starts_at"
+        ]
+      ],
+      "composite": [
+        [
+          "course_id,instructor_id",
+          "academic.course_instructors",
+          "course_id,instructor_id"
+        ]
+      ]
+    },
+    "academic.session_conflicts": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "session_id": [
+          "u",
+          "academic.class_sessions"
+        ],
+        "conflicting_session_id": [
+          "u",
+          "academic.class_sessions"
+        ],
+        "conflict_type": [
+          "s40",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ],
+        "resolved_by": [
+          "u?",
+          "identity.accounts"
+        ],
+        "reason": [
+          "s1000?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "session_id",
+          "conflicting_session_id",
+          "conflict_type"
+        ]
+      ],
+      "checks": [
+        "session_id <> conflicting_session_id"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.instructor_availability_slots": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "instructor_id": [
+          "u",
+          "people.instructor_profiles"
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "starts_at": [
+          "t",
+          null
+        ],
+        "ends_at": [
+          "t",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "instructor_id",
+          "center_id",
+          "starts_at"
+        ]
+      ],
+      "checks": [
+        "ends_at > starts_at"
+      ],
+      "indexes": [
+        [
+          "instructor_id",
+          "ends_at"
+        ]
+      ],
+      "composite": []
+    },
+    "academic.classroom_availability_slots": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "classroom_id": [
+          "u",
+          "organization.classrooms"
+        ],
+        "starts_at": [
+          "t",
+          null
+        ],
+        "ends_at": [
+          "t",
+          null
+        ],
+        "available": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "classroom_id",
+          "starts_at"
+        ]
+      ],
+      "checks": [
+        "ends_at > starts_at"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.registration_links": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "course_id": [
+          "u",
+          "academic.courses"
+        ],
+        "slug": [
+          "s120",
+          null
+        ],
+        "expires_at": [
+          "t?",
+          null
+        ],
+        "revoked_at": [
+          "t?",
+          null
+        ],
+        "published_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "slug"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "academic.term_schedule_links": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "term_id": [
+          "u",
+          "catalog.terms"
+        ],
+        "slug": [
+          "s120",
+          null
+        ],
+        "published_at": [
+          "t?",
+          null
+        ],
+        "revoked_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "slug"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "evaluation.forms": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "code": [
+          "s80",
+          null
+        ],
+        "name": [
+          "s200",
+          null
+        ],
+        "form_type": [
+          "s40",
+          null
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "code"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "evaluation.form_versions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "form_id": [
+          "u",
+          "evaluation.forms"
+        ],
+        "version_number": [
+          "i",
+          null
+        ],
+        "max_score": [
+          "m",
+          null
+        ],
+        "min_pass": [
+          "m",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ],
+        "published_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "form_id",
+          "version_number"
+        ]
+      ],
+      "checks": [
+        "version_number > 0",
+        "max_score > 0",
+        "min_pass BETWEEN 0 AND max_score",
+        "status IN ('draft','published','retired')"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "evaluation.questions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "form_version_id": [
+          "u",
+          "evaluation.form_versions"
+        ],
+        "position": [
+          "i",
+          null
+        ],
+        "prompt": [
+          "s2000",
+          null
+        ],
+        "question_type": [
+          "s40",
+          null
+        ],
+        "weight": [
+          "m",
+          null
+        ],
+        "required": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "form_version_id",
+          "position"
+        ],
+        [
+          "id",
+          "form_version_id"
+        ]
+      ],
+      "checks": [
+        "position > 0",
+        "weight >= 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "evaluation.answer_options": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "question_id": [
+          "u",
+          "evaluation.questions"
+        ],
+        "position": [
+          "i",
+          null
+        ],
+        "label": [
+          "s1000",
+          null
+        ],
+        "score": [
+          "m",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "question_id",
+          "position"
+        ],
+        [
+          "id",
+          "question_id"
+        ]
+      ],
+      "checks": [
+        "position > 0",
+        "score >= 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "evaluation.instructor_evaluation_assignments": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "form_version_id": [
+          "u",
+          "evaluation.form_versions"
+        ],
+        "course_id": [
+          "u",
+          "academic.courses"
+        ],
+        "instructor_id": [
+          "u",
+          "people.instructor_profiles"
+        ],
+        "assigned_by": [
+          "u",
+          "identity.accounts"
+        ],
+        "opens_at": [
+          "t",
+          null
+        ],
+        "closes_at": [
+          "t",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "form_version_id",
+          "course_id",
+          "instructor_id"
+        ],
+        [
+          "id",
+          "form_version_id"
+        ]
+      ],
+      "checks": [
+        "closes_at > opens_at"
+      ],
+      "indexes": [],
+      "composite": [
+        [
+          "course_id,instructor_id",
+          "academic.course_instructors",
+          "course_id,instructor_id"
+        ]
+      ]
+    },
+    "evaluation.course_survey_assignments": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "form_version_id": [
+          "u",
+          "evaluation.form_versions"
+        ],
+        "course_id": [
+          "u",
+          "academic.courses"
+        ],
+        "assigned_by": [
+          "u",
+          "identity.accounts"
+        ],
+        "opens_at": [
+          "t",
+          null
+        ],
+        "closes_at": [
+          "t",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "form_version_id",
+          "course_id"
+        ],
+        [
+          "id",
+          "form_version_id"
+        ],
+        [
+          "id",
+          "course_id"
+        ]
+      ],
+      "checks": [
+        "closes_at > opens_at"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "evaluation.survey_responses": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "assignment_id": [
+          "u",
+          "evaluation.course_survey_assignments"
+        ],
+        "form_version_id": [
+          "u",
+          "evaluation.form_versions"
+        ],
+        "course_id": [
+          "u",
+          "academic.courses"
+        ],
+        "learner_id": [
+          "u",
+          "people.learner_profiles"
+        ],
+        "submitted_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "assignment_id",
+          "learner_id"
+        ],
+        [
+          "id",
+          "form_version_id"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": [
+        [
+          "assignment_id,form_version_id",
+          "evaluation.course_survey_assignments",
+          "id,form_version_id"
+        ],
+        [
+          "assignment_id,course_id",
+          "evaluation.course_survey_assignments",
+          "id,course_id"
+        ],
+        [
+          "course_id,learner_id",
+          "academic.enrollments",
+          "course_id,learner_id"
+        ]
+      ]
+    },
+    "evaluation.survey_answers": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "response_id": [
+          "u",
+          "evaluation.survey_responses"
+        ],
+        "form_version_id": [
+          "u",
+          "evaluation.form_versions"
+        ],
+        "question_id": [
+          "u",
+          "evaluation.questions"
+        ],
+        "option_id": [
+          "u?",
+          null
+        ],
+        "text_answer": [
+          "s4000?",
+          null
+        ],
+        "numeric_answer": [
+          "m?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "response_id",
+          "question_id"
+        ]
+      ],
+      "checks": [
+        "num_nonnulls(option_id,text_answer,numeric_answer) = 1"
+      ],
+      "indexes": [],
+      "composite": [
+        [
+          "response_id,form_version_id",
+          "evaluation.survey_responses",
+          "id,form_version_id"
+        ],
+        [
+          "question_id,form_version_id",
+          "evaluation.questions",
+          "id,form_version_id"
+        ],
+        [
+          "option_id,question_id",
+          "evaluation.answer_options",
+          "id,question_id"
+        ]
+      ]
+    },
+    "evaluation.instructor_evaluation_responses": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "assignment_id": [
+          "u",
+          "evaluation.instructor_evaluation_assignments"
+        ],
+        "form_version_id": [
+          "u",
+          "evaluation.form_versions"
+        ],
+        "evaluator_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "submitted_at": [
+          "t?",
+          null
+        ],
+        "total_score": [
+          "m?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "assignment_id",
+          "evaluator_id"
+        ],
+        [
+          "id",
+          "form_version_id"
+        ]
+      ],
+      "checks": [
+        "total_score IS NULL OR total_score >= 0"
+      ],
+      "indexes": [],
+      "composite": [
+        [
+          "assignment_id,form_version_id",
+          "evaluation.instructor_evaluation_assignments",
+          "id,form_version_id"
+        ]
+      ]
+    },
+    "evaluation.instructor_evaluation_answers": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "response_id": [
+          "u",
+          "evaluation.instructor_evaluation_responses"
+        ],
+        "form_version_id": [
+          "u",
+          "evaluation.form_versions"
+        ],
+        "question_id": [
+          "u",
+          "evaluation.questions"
+        ],
+        "option_id": [
+          "u?",
+          null
+        ],
+        "text_answer": [
+          "s4000?",
+          null
+        ],
+        "numeric_answer": [
+          "m?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "response_id",
+          "question_id"
+        ]
+      ],
+      "checks": [
+        "num_nonnulls(option_id,text_answer,numeric_answer) = 1"
+      ],
+      "indexes": [],
+      "composite": [
+        [
+          "response_id,form_version_id",
+          "evaluation.instructor_evaluation_responses",
+          "id,form_version_id"
+        ],
+        [
+          "question_id,form_version_id",
+          "evaluation.questions",
+          "id,form_version_id"
+        ],
+        [
+          "option_id,question_id",
+          "evaluation.answer_options",
+          "id,question_id"
+        ]
+      ]
+    },
+    "finance.discount_policies": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "code": [
+          "s80",
+          null
+        ],
+        "name": [
+          "s200",
+          null
+        ],
+        "is_active": [
+          "b",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "code"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.discount_policy_versions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "policy_id": [
+          "u",
+          "finance.discount_policies"
+        ],
+        "version_number": [
+          "i",
+          null
+        ],
+        "discount_type": [
+          "s24",
+          null
+        ],
+        "general_value": [
+          "m",
+          null
+        ],
+        "special_value": [
+          "m?",
+          null
+        ],
+        "currency": [
+          "s3?",
+          null
+        ],
+        "stackable": [
+          "b",
+          null
+        ],
+        "starts_at": [
+          "t?",
+          null
+        ],
+        "ends_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "policy_id",
+          "version_number"
+        ]
+      ],
+      "checks": [
+        "version_number > 0",
+        "general_value >= 0",
+        "special_value IS NULL OR special_value >= 0",
+        "discount_type IN ('fixed','percent')",
+        "discount_type <> 'percent' OR (general_value <= 100 AND (special_value IS NULL OR special_value <= 100))",
+        "discount_type <> 'fixed' OR currency IS NOT NULL",
+        "ends_at IS NULL OR starts_at IS NULL OR ends_at > starts_at"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.discount_limits": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "version_id": [
+          "u",
+          "finance.discount_policy_versions"
+        ],
+        "total_uses": [
+          "i?",
+          null
+        ],
+        "per_person_uses": [
+          "i?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "version_id"
+        ]
+      ],
+      "checks": [
+        "total_uses IS NULL OR total_uses > 0",
+        "per_person_uses IS NULL OR per_person_uses > 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.discount_import_batches": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "version_id": [
+          "u",
+          "finance.discount_policy_versions"
+        ],
+        "requested_by": [
+          "u",
+          "identity.accounts"
+        ],
+        "source_digest": [
+          "x",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "version_id",
+          "source_digest"
+        ],
+        [
+          "id",
+          "version_id"
+        ]
+      ],
+      "checks": [
+        "length(source_digest) = 32"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.discount_assignments": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "version_id": [
+          "u",
+          "finance.discount_policy_versions"
+        ],
+        "learner_id": [
+          "u",
+          "people.learner_profiles"
+        ],
+        "import_batch_id": [
+          "u?",
+          "finance.discount_import_batches"
+        ],
+        "assigned_by": [
+          "u",
+          "identity.accounts"
+        ],
+        "revoked_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "version_id",
+          "learner_id"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": [
+        [
+          "import_batch_id,version_id",
+          "finance.discount_import_batches",
+          "id,version_id"
+        ]
+      ]
+    },
+    "planning.center_targets": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "year": [
+          "i",
+          null
+        ],
+        "name": [
+          "s200",
+          null
+        ],
+        "target_total": [
+          "i",
+          null
+        ],
+        "student_growth_pct": [
+          "m",
+          null
+        ],
+        "income_growth_pct": [
+          "m",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "center_id",
+          "year",
+          "name"
+        ]
+      ],
+      "checks": [
+        "year > 0",
+        "target_total >= 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "planning.target_breakdowns": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "target_id": [
+          "u",
+          "planning.center_targets"
+        ],
+        "education_type": [
+          "s40",
+          null
+        ],
+        "contract_type": [
+          "s40",
+          null
+        ],
+        "delivery_type": [
+          "s40",
+          null
+        ],
+        "target_count": [
+          "i",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "target_id",
+          "education_type",
+          "contract_type",
+          "delivery_type"
+        ]
+      ],
+      "checks": [
+        "target_count >= 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "inventory.center_stock": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "book_id": [
+          "u",
+          "catalog.books_list"
+        ],
+        "on_hand": [
+          "i",
+          null
+        ],
+        "reserved": [
+          "i",
+          null
+        ],
+        "reorder_level": [
+          "i",
+          null
+        ],
+        "version": [
+          "u",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "center_id",
+          "book_id"
+        ],
+        [
+          "id",
+          "center_id",
+          "book_id"
+        ]
+      ],
+      "checks": [
+        "on_hand >= 0",
+        "reserved >= 0",
+        "reserved <= on_hand",
+        "reorder_level >= 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "inventory.book_requests": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "requested_by": [
+          "u",
+          "identity.accounts"
+        ],
+        "note": [
+          "s2000?",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "id",
+          "center_id"
+        ]
+      ],
+      "checks": [
+        "status IN ('draft','submitted','approved','rejected','fulfilled','cancelled')"
+      ],
+      "indexes": [
+        [
+          "center_id",
+          "status"
+        ]
+      ],
+      "composite": []
+    },
+    "inventory.request_lines": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "request_id": [
+          "u",
+          "inventory.book_requests"
+        ],
+        "book_id": [
+          "u",
+          "catalog.books_list"
+        ],
+        "quantity": [
+          "i",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "request_id",
+          "book_id"
+        ]
+      ],
+      "checks": [
+        "quantity > 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "inventory.approval_decisions": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "request_id": [
+          "u",
+          "inventory.book_requests"
+        ],
+        "reviewer_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "decision": [
+          "s24",
+          null
+        ],
+        "reason": [
+          "s1000?",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [
+        "decision IN ('approved','rejected','returned')"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "inventory.allocations": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "request_id": [
+          "u?",
+          "inventory.book_requests"
+        ],
+        "allocated_by": [
+          "u",
+          "identity.accounts"
+        ],
+        "allocation_date": [
+          "d",
+          null
+        ],
+        "operation_key": [
+          "u",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "operation_key"
+        ],
+        [
+          "id",
+          "center_id"
+        ]
+      ],
+      "checks": [
+        "status IN ('pending','posted','cancelled')"
+      ],
+      "indexes": [],
+      "composite": [
+        [
+          "request_id,center_id",
+          "inventory.book_requests",
+          "id,center_id"
+        ]
+      ]
+    },
+    "inventory.allocation_lines": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "allocation_id": [
+          "u",
+          "inventory.allocations"
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "book_id": [
+          "u",
+          "catalog.books_list"
+        ],
+        "stock_id": [
+          "u",
+          null
+        ],
+        "quantity": [
+          "i",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "allocation_id",
+          "book_id"
+        ],
+        [
+          "id",
+          "stock_id"
+        ]
+      ],
+      "checks": [
+        "quantity > 0"
+      ],
+      "indexes": [],
+      "composite": [
+        [
+          "allocation_id,center_id",
+          "inventory.allocations",
+          "id,center_id"
+        ],
+        [
+          "stock_id,center_id,book_id",
+          "inventory.center_stock",
+          "id,center_id,book_id"
+        ]
+      ]
+    },
+    "inventory.sales": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "buyer_person_id": [
+          "u",
+          "people.persons"
+        ],
+        "seller_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "sale_number": [
+          "s80",
+          null
+        ],
+        "currency": [
+          "s3",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ],
+        "operation_key": [
+          "u",
+          null
+        ],
+        "completed_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "center_id",
+          "sale_number"
+        ],
+        [
+          "operation_key"
+        ],
+        [
+          "id",
+          "center_id"
+        ],
+        [
+          "id",
+          "currency"
+        ]
+      ],
+      "checks": [
+        "status IN ('pending','paid','cancelled','amended')"
+      ],
+      "indexes": [
+        [
+          "center_id",
+          "created_at_utc"
+        ]
+      ],
+      "composite": []
+    },
+    "inventory.sale_lines": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "sale_id": [
+          "u",
+          "inventory.sales"
+        ],
+        "center_id": [
+          "u",
+          "organization.centers"
+        ],
+        "book_id": [
+          "u",
+          "catalog.books_list"
+        ],
+        "stock_id": [
+          "u",
+          null
+        ],
+        "quantity": [
+          "i",
+          null
+        ],
+        "unit_price": [
+          "m",
+          null
+        ],
+        "discount_amount": [
+          "m",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "sale_id",
+          "book_id"
+        ],
+        [
+          "id",
+          "stock_id"
+        ]
+      ],
+      "checks": [
+        "quantity > 0",
+        "unit_price >= 0",
+        "discount_amount >= 0",
+        "discount_amount <= unit_price * quantity"
+      ],
+      "indexes": [],
+      "composite": [
+        [
+          "sale_id,center_id",
+          "inventory.sales",
+          "id,center_id"
+        ],
+        [
+          "stock_id,center_id,book_id",
+          "inventory.center_stock",
+          "id,center_id,book_id"
+        ]
+      ]
+    },
+    "inventory.reservations": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "sale_line_id": [
+          "u",
+          "inventory.sale_lines"
+        ],
+        "stock_id": [
+          "u",
+          null
+        ],
+        "quantity": [
+          "i",
+          null
+        ],
+        "expires_at": [
+          "t",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "sale_line_id"
+        ]
+      ],
+      "checks": [
+        "quantity > 0",
+        "expires_at > created_at_utc",
+        "status IN ('reserved','released','consumed','expired')"
+      ],
+      "indexes": [
+        [
+          "stock_id",
+          "status"
+        ]
+      ],
+      "composite": [
+        [
+          "sale_line_id,stock_id",
+          "inventory.sale_lines",
+          "id,stock_id"
+        ]
+      ]
+    },
+    "finance.payment_intents": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "sale_id": [
+          "u",
+          "inventory.sales"
+        ],
+        "provider": [
+          "s80",
+          null
+        ],
+        "method": [
+          "s40",
+          null
+        ],
+        "currency": [
+          "s3",
+          null
+        ],
+        "amount": [
+          "m",
+          null
+        ],
+        "operation_key": [
+          "u",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "operation_key"
+        ]
+      ],
+      "checks": [
+        "amount > 0",
+        "status IN ('pending','confirmed','failed','cancelled')"
+      ],
+      "indexes": [],
+      "composite": [
+        [
+          "sale_id,currency",
+          "inventory.sales",
+          "id,currency"
+        ]
+      ]
+    },
+    "finance.payment_events": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "intent_id": [
+          "u",
+          "finance.payment_intents"
+        ],
+        "provider": [
+          "s80",
+          null
+        ],
+        "external_event_id": [
+          "s200",
+          null
+        ],
+        "event_type": [
+          "s40",
+          null
+        ],
+        "amount": [
+          "m?",
+          null
+        ],
+        "verified_at": [
+          "t?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "provider",
+          "external_event_id"
+        ]
+      ],
+      "checks": [
+        "amount IS NULL OR amount >= 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "finance.redemption_events": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "assignment_id": [
+          "u",
+          "finance.discount_assignments"
+        ],
+        "sale_id": [
+          "u",
+          "inventory.sales"
+        ],
+        "amount": [
+          "m",
+          null
+        ],
+        "operation_key": [
+          "u",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "operation_key"
+        ],
+        [
+          "assignment_id",
+          "sale_id"
+        ]
+      ],
+      "checks": [
+        "amount >= 0"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "inventory.amendments": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "sale_id": [
+          "u",
+          "inventory.sales"
+        ],
+        "requested_by": [
+          "u",
+          "identity.accounts"
+        ],
+        "approved_by": [
+          "u?",
+          "identity.accounts"
+        ],
+        "reason": [
+          "s2000",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ],
+        "operation_key": [
+          "u",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "operation_key"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "inventory.stock_movements": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "stock_id": [
+          "u",
+          "inventory.center_stock"
+        ],
+        "quantity_delta": [
+          "i",
+          null
+        ],
+        "movement_type": [
+          "s32",
+          null
+        ],
+        "operation_key": [
+          "u",
+          null
+        ],
+        "actor_id": [
+          "u",
+          "identity.accounts"
+        ],
+        "allocation_line_id": [
+          "u?",
+          "inventory.allocation_lines"
+        ],
+        "sale_line_id": [
+          "u?",
+          "inventory.sale_lines"
+        ],
+        "amendment_id": [
+          "u?",
+          "inventory.amendments"
+        ]
+      },
+      "unique": [
+        [
+          "operation_key"
+        ]
+      ],
+      "checks": [
+        "quantity_delta <> 0",
+        "num_nonnulls(allocation_line_id,sale_line_id,amendment_id) <= 1"
+      ],
+      "indexes": [
+        [
+          "stock_id",
+          "created_at_utc"
+        ]
+      ],
+      "composite": [
+        [
+          "allocation_line_id,stock_id",
+          "inventory.allocation_lines",
+          "id,stock_id"
+        ],
+        [
+          "sale_line_id,stock_id",
+          "inventory.sale_lines",
+          "id,stock_id"
+        ]
+      ]
+    },
+    "integration.outbox_messages": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "event_type": [
+          "s150",
+          null
+        ],
+        "aggregate_id": [
+          "u",
+          null
+        ],
+        "payload": [
+          "s16000",
+          null
+        ],
+        "occurred_at": [
+          "t",
+          null
+        ],
+        "available_at": [
+          "t",
+          null
+        ],
+        "published_at": [
+          "t?",
+          null
+        ],
+        "attempts": [
+          "i",
+          null
+        ],
+        "last_error_code": [
+          "s100?",
+          null
+        ]
+      },
+      "unique": [],
+      "checks": [
+        "attempts >= 0"
+      ],
+      "indexes": [
+        [
+          "published_at",
+          "available_at"
+        ]
+      ],
+      "composite": []
+    },
+    "integration.inbox_messages": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "consumer": [
+          "s120",
+          null
+        ],
+        "message_id": [
+          "u",
+          null
+        ],
+        "processed_at": [
+          "t",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "consumer",
+          "message_id"
+        ]
+      ],
+      "checks": [],
+      "indexes": [],
+      "composite": []
+    },
+    "integration.idempotency_records": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "scope": [
+          "s150",
+          null
+        ],
+        "request_key": [
+          "s150",
+          null
+        ],
+        "request_digest": [
+          "x",
+          null
+        ],
+        "resource_id": [
+          "u?",
+          null
+        ],
+        "expires_at": [
+          "t",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "scope",
+          "request_key"
+        ]
+      ],
+      "checks": [
+        "length(request_digest) = 32",
+        "expires_at > created_at_utc"
+      ],
+      "indexes": [],
+      "composite": []
+    },
+    "integration.notification_jobs": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "recipient_person_id": [
+          "u",
+          "people.persons"
+        ],
+        "channel": [
+          "s30",
+          null
+        ],
+        "template_code": [
+          "s100",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ],
+        "operation_key": [
+          "u",
+          null
+        ],
+        "available_at": [
+          "t",
+          null
+        ],
+        "sent_at": [
+          "t?",
+          null
+        ],
+        "attempts": [
+          "i",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "operation_key"
+        ]
+      ],
+      "checks": [
+        "attempts >= 0"
+      ],
+      "indexes": [
+        [
+          "status",
+          "available_at"
+        ]
+      ],
+      "composite": []
+    },
+    "integration.external_sync_jobs": {
+      "columns": {
+        "id": [
+          "u",
+          null
+        ],
+        "created_at_utc": [
+          "t",
+          null
+        ],
+        "provider": [
+          "s80",
+          null
+        ],
+        "entity_type": [
+          "s100",
+          null
+        ],
+        "entity_id": [
+          "u",
+          null
+        ],
+        "operation_key": [
+          "u",
+          null
+        ],
+        "status": [
+          "s24",
+          null
+        ],
+        "attempts": [
+          "i",
+          null
+        ],
+        "next_attempt_at": [
+          "t?",
+          null
+        ],
+        "external_reference": [
+          "s200?",
+          null
+        ]
+      },
+      "unique": [
+        [
+          "operation_key"
+        ]
+      ],
+      "checks": [
+        "attempts >= 0"
+      ],
+      "indexes": [
+        [
+          "status",
+          "next_attempt_at"
+        ]
+      ],
+      "composite": []
+    }
+  }
+}

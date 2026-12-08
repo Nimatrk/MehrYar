@@ -1,0 +1,14 @@
+# Configure in Liara app environment settings. Never include actual values in ZIP or build args.
+Deployment__Profile=LiaraCrud
+Deployment__DatabaseHost=PRIVATE_DB_HOST_FROM_LIARA
+Deployment__DatabasePort=5432
+Deployment__DatabaseUser=DEDICATED_DB_USER
+Deployment__DatabasePassword=SET_PRIVATELY
+# VerifyFull requires a trusted provider certificate and matching hostname.
+# Prefer is restricted to isolated, non-sensitive presentation data on a private network.
+Deployment__DatabaseSslMode=VerifyFull
+Cloud__Origin=https://YOUR_ACTUAL_APP_HOST
+Cloud__PasswordHash=GENERATED_BY_LOCAL_SETUP_HELPER
+Banking__MasterKey=GENERATED_BY_LOCAL_SETUP_HELPER
+# Set true only for the first reviewed deployment to a fresh dedicated database.
+Deployment__MigrateOnStart=false

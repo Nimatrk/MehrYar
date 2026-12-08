@@ -1,0 +1,3 @@
+PASS: exact 39 menu IDs and ordering, 9 groups; 25 returning GET views; 38 UI/command contracts across 23 pages; all reference lookups; 91 table definitions unchanged; no fixture fetch override in release source.
+PASS: Chromium fixture render; all 39 navigation routes, 25 service views and all action buttons; request form submits to test endpoint; rejected write shows error, no success; zero uncaught page errors. No database or backend exercised.
+PASS: TypeScript noEmit check with recovered dependencies.

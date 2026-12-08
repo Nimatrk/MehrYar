@@ -1,0 +1,79 @@
+# Host-neutral single-instance CRUD deployment. Requires external HTTPS ingress
+# or the optional compose.proxy.yaml. Never expose port 8080 directly to Internet.
+name: mehryar-portable
+x-app: &app
+  image: ${MEHRYAR_IMAGE:-mehryar-crud:portable}
+  environment: &app-env
+    ASPNETCORE_ENVIRONMENT: Production
+    Deployment__Profile: PortableCrud
+    Deployment__DatabaseHost: postgres
+    Deployment__DatabaseUser: mehryar
+    Deployment__DatabasePort: '5432'
+    Deployment__DatabasePassword: ${POSTGRES_PASSWORD:?Generate .env.portable first}
+    # Private isolated local Docker network; not validated DB TLS.
+    Deployment__DatabaseSslMode: Prefer
+    Deployment__MigrateOnStart: 'false'
+    Cloud__Origin: ${MEHRYAR_ORIGIN:?Set exact public HTTPS origin}
+    Cloud__PasswordHash: ${BOOTSTRAP_HASH:?Generate .env.portable first}
+    Banking__MasterKey: ${BANKING_KEY:?Generate .env.portable first}
+    PORT: '8080'
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  networks: [database]
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mehryar_crud_cloud
+      POSTGRES_USER: mehryar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate .env.portable first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U mehryar -d mehryar_crud_cloud']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  migrate:
+    <<: *app
+    command: ['--migrate']
+    restart: 'no'
+  runtime-role:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    networks: [database]
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set the database owner password}
+      MEHRYAR_DB_APP_PASSWORD: ${MEHRYAR_DB_APP_PASSWORD:?Set a separate application database password}
+    volumes:
+      - ./deployment/portable/runtime-role.sql:/opt/runtime-role.sql:ro
+    command: ['psql', '-X', '-h', 'postgres', '-U', 'mehryar', '-d', 'mehryar_crud_cloud', '-f', '/opt/runtime-role.sql']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: 'no'
+  app:
+    <<: *app
+    environment:
+      <<: *app-env
+      Deployment__DatabaseUser: mehryar_app
+      Deployment__DatabasePassword: ${MEHRYAR_DB_APP_PASSWORD:?Set a separate application database password}
+    ports:
+      - '127.0.0.1:${MEHRYAR_HOST_PORT:-5086}:8080'
+    networks: [database, ingress]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      runtime-role:
+        condition: service_completed_successfully
+    restart: unless-stopped
+networks:
+  database:
+    internal: true
+  ingress:
+volumes:
+  pgdata:

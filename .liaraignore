@@ -1,0 +1,6 @@
+**/.env*
+**/node_modules
+**/dist-portable
+**/__pycache__
+**/*.log
+**/artifacts

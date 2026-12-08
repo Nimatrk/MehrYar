@@ -1,0 +1,10 @@
+PASS: exact 39 menu IDs and ordering, 9 groups; 25 returning GET views; 38 UI/command contracts across 23 pages; all reference lookups; 91 table definitions present; no fixture fetch override in release source.
+PASS: 91 typed entity route registrations; all 77 added/audit tables associated with original pages; registry/manifest/CLR fields consistent; secret fields excluded.
+Coverage: {'crud': 47, 'dedicated': 14, 'read': 30}
+PASS: Python, shell syntax, JSON/YAML parsing and cloud credential binary-format roundtrip (Python only).
+PASS: TypeScript compilation (recovered dependencies).
+PASS: Chromium offline login smoke (no fake API; workspace not reached).
+BLOCKED: optimized Vite build: missing native Linux Rolldown binding.
+BLOCKED: dotnet absent
+BLOCKED: docker absent
+BLOCKED: psql absent

@@ -1,0 +1,17 @@
+PASS: exact 39 menu IDs and ordering, 9 groups; 25 returning GET views; 38 UI/command contracts across 23 pages; all reference lookups; 91 table definitions present; no fixture fetch override in release source.
+PASS: 91 typed entity route registrations; all 77 added/audit tables associated with original pages; registry/manifest/CLR fields consistent; secret fields excluded.
+Coverage: {'crud': 47, 'dedicated': 14, 'read': 30}
+PASS: all Docker COPY inputs exist; 8 frontend files verified; portable/legacy profile wiring, migration gate, persistence, unprivileged user, loopback ingress and private database checks.
+PASS: all Docker COPY inputs exist; 8 frontend files verified; portable/legacy profile wiring, migration gate, persistence, unprivileged user, loopback ingress and private database checks.
+PASS: shell syntax scripts/run-acceptance.sh
+PASS: shell syntax deployment/liara/start.sh
+PASS: shell syntax deployment/liara/prepare-migrations.sh
+PASS: compiled frontend JavaScript syntax
+PASS: YAML parsing compose.proxy.yaml
+PASS: YAML parsing compose.crud.yaml
+PASS: YAML parsing compose.development.yaml
+PASS: YAML parsing compose.cloud-test.yaml
+PASS: YAML parsing compose.yaml
+PASS: YAML parsing .github/workflows/crud-acceptance.yml
+PASS: Python script parsing
+PASS: temporary secret-generation and non-overwrite test

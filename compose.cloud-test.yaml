@@ -1,0 +1,65 @@
+# Acceptance only: direct loopback container connection, NOT a public deployment.
+name: mehryar-cloud-acceptance
+x-app: &app
+  image: ${MEHRYAR_IMAGE:-mehryar-crud:local}
+  environment: &app-env
+    ASPNETCORE_ENVIRONMENT: Production
+    Deployment__Profile: PortableCrud
+    Deployment__DatabaseHost: postgres
+    Deployment__DatabaseUser: mehryar
+    PORT: '8080'
+    Cloud__Origin: https://mehryar.test
+    Cloud__PasswordHash: ${BOOTSTRAP_HASH:?generate acceptance secrets}
+    Banking__MasterKey: ${BANKING_KEY:?generate acceptance secrets}
+    Deployment__DatabasePort: '5432'
+    Deployment__DatabasePassword: ${POSTGRES_PASSWORD:?generate acceptance secrets}
+    Deployment__DatabaseSslMode: Prefer
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    environment:
+      POSTGRES_DB: mehryar_crud_cloud
+      POSTGRES_USER: mehryar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generate acceptance secrets}
+    volumes:
+      - cloud-test-db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U mehryar -d mehryar_crud_cloud']
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  migrate:
+    <<: *app
+    command: ['--migrate']
+    restart: 'no'
+  runtime-role:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    networks: [default]
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set the database owner password}
+      MEHRYAR_DB_APP_PASSWORD: ${MEHRYAR_DB_APP_PASSWORD:?Set a separate application database password}
+    volumes:
+      - ./deployment/portable/runtime-role.sql:/opt/runtime-role.sql:ro
+    command: ['psql', '-X', '-h', 'postgres', '-U', 'mehryar', '-d', 'mehryar_crud_cloud', '-f', '/opt/runtime-role.sql']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: 'no'
+  app:
+    <<: *app
+    environment:
+      <<: *app-env
+      Deployment__DatabaseUser: mehryar_app
+      Deployment__DatabasePassword: ${MEHRYAR_DB_APP_PASSWORD:?Set a separate application database password}
+    ports:
+      - '127.0.0.1:${MEHRYAR_CLOUD_PORT:-5087}:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      runtime-role:
+        condition: service_completed_successfully
+volumes:
+  cloud-test-db:
